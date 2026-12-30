@@ -9,6 +9,8 @@ fail() { echo "FAIL $*"; failures=$((failures + 1)); }
 check() { if [[ $2 == "$3" ]]; then pass "$1 = $3"; else fail "$1: expected '$2', got '$3'"; fi; }
 
 echo "SANDCORE-TEST-BEGIN $(uname -r) $([[ -d /sys/firmware/efi ]] && echo UEFI || echo BIOS)"
+secure_boot=/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c
+[[ -e $secure_boot ]] && echo "INFO SecureBoot=$(od -An -t u1 -j 4 -N 1 "$secure_boot" | tr -d ' ')"
 for _ in $(seq 180); do
     [[ -S /run/user/1000/wayland-1 ]] && break
     sleep 1

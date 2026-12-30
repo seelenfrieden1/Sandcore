@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Boots the ISO in QEMU, by BIOS and by UEFI at the same time, and runs guest.sh in it.
+"""Boots the ISO in QEMU, by BIOS, by UEFI and with Secure Boot at the same time, and runs guest.sh in it.
 
     sudo apt-get install --no-install-recommends qemu-system-x86 ovmf python3
     python3 tests/vm/run.py out/sandcore-amd64.iso
@@ -37,6 +37,18 @@ WANT = "[Unit]\nWants=sandcore-vmtest.service\n"
 def credential(name, text):
     data = base64.b64encode(text.encode()).decode()
     return ["-smbios", f"type=11,value=io.systemd.credential.binary:{name}={data}"]
+
+
+def uefi(variables, secure):
+    """QEMU's options for UEFI. Secure Boot needs system management mode to protect its keys."""
+    code = "OVMF_CODE_4M.secboot.fd" if secure else "OVMF_CODE_4M.fd"
+    options = [
+        "-drive", f"if=pflash,format=raw,readonly=on,file={OVMF}/{code}",
+        "-drive", f"if=pflash,format=raw,file={variables}",
+    ]
+    if secure:
+        options += ["-machine", "smm=on", "-global", "driver=cfi.pflash01,property=secure,value=on"]
+    return options
 
 
 def press_return(path, stop):
@@ -81,13 +93,11 @@ def boot(firmware, args, results):
             *credential("systemd.extra-unit.sandcore-vmtest.service", UNIT),
             *credential("systemd.unit-dropin.multi-user.target", WANT),
         ]
-        if firmware == "uefi":
+        if firmware != "bios":
+            secure = firmware == "secureboot"
             variables = temp / "vars.fd"
-            shutil.copy(OVMF / "OVMF_VARS_4M.fd", variables)
-            command += [
-                "-drive", f"if=pflash,format=raw,readonly=on,file={OVMF}/OVMF_CODE_4M.fd",
-                "-drive", f"if=pflash,format=raw,file={variables}",
-            ]
+            shutil.copy(OVMF / ("OVMF_VARS_4M.ms.fd" if secure else "OVMF_VARS_4M.fd"), variables)
+            command += uefi(variables, secure)
         stop = threading.Event()
         vm = subprocess.Popen(command)
         keys = threading.Thread(target=press_return, args=(temp / "qmp", stop), daemon=True)
@@ -99,13 +109,16 @@ def boot(firmware, args, results):
             vm.wait()
         stop.set()
         text = log.read_text(errors="replace") if log.exists() else ""
-        results[firmware] = (text, "SANDCORE-TEST-END failures=0" in text)
+        passed = "SANDCORE-TEST-END failures=0" in text
+        if firmware == "secureboot":
+            passed = passed and "INFO SecureBoot=1" in text
+        results[firmware] = (text, passed)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("iso", type=pathlib.Path)
-    parser.add_argument("--firmware", choices=["bios", "uefi", "both"], default="both")
+    parser.add_argument("--firmware", choices=["bios", "uefi", "secureboot", "all"], default="all")
     parser.add_argument("--memory", type=int, default=4096, help="MiB for each machine")
     parser.add_argument("--timeout", type=int, default=600, help="seconds until a machine is given up")
     parser.add_argument("--logs", type=pathlib.Path, default=pathlib.Path("."))
@@ -113,7 +126,7 @@ def main():
     if not args.iso.is_file():
         parser.error(f"no such file: {args.iso}")
     args.logs.mkdir(parents=True, exist_ok=True)
-    chosen = ["bios", "uefi"] if args.firmware == "both" else [args.firmware]
+    chosen = ["bios", "uefi", "secureboot"] if args.firmware == "all" else [args.firmware]
     results = {}
     threads = [threading.Thread(target=boot, args=(f, args, results)) for f in chosen]
     for thread in threads:

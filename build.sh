@@ -128,6 +128,7 @@ lb config \
   --uefi-secure-boot enable \
   --debian-installer live \
   --debian-installer-gui false \
+  --bootappend-install "file=/cdrom/install/sandcore.cfg" \
   --bootappend-live "boot=live components quiet hostname=sandcore" \
   --image-name sandcore \
   --iso-application Sandcore \
@@ -137,6 +138,9 @@ includes=config/includes.chroot_after_packages
 cp "$root"/image/package-lists/*.list.chroot config/package-lists/
 cp "$root"/image/hooks/*.hook.chroot config/hooks/normal/
 cp "$out"/*.deb config/packages.chroot/
+mkdir -p config/bootloaders config/includes.binary
+cp -R "$root"/image/bootloaders/. config/bootloaders/
+cp -R "$root"/image/binary/. config/includes.binary/
 cp -R "$root"/image/includes/. "$includes/"
 install -Dm644 "$work/download/flathub.flatpakrepo" "$includes/etc/flatpak/remotes.d/flathub.flatpakrepo"
 # The checkout may come from a file system without Unix modes.
