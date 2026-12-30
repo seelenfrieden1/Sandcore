@@ -1,0 +1,91 @@
+#!/bin/bash
+# Measures one system change before and after, then takes it back. Nothing is made permanent.
+set -euo pipefail
+usage() {
+    cat <<'EOF'
+Usage: sandcore-tune-test zram SIZE_MB           [-- MEASURE-OPTIONS] INSTANCE...
+       sandcore-tune-test ksm                    [-- MEASURE-OPTIONS] INSTANCE...
+       sandcore-tune-test sysctl KEY=VALUE       [-- MEASURE-OPTIONS] INSTANCE...
+
+Runs sandcore-measure without the change, with it, and without it again. Keep a change only if
+the middle table differs from both others by more than they differ from each other.
+
+zram: instances need swap_mb above 0, or their limit keeps them from swapping.
+ksm:  only merges memory of programs that ask for it. For the test, ask for the whole user
+      session with a drop-in, then log out and in:
+        sudo mkdir -p /run/systemd/system/user@.service.d
+        printf '[Service]\nMemoryKSM=yes\n' | sudo tee /run/systemd/system/user@.service.d/ksm.conf
+        sudo systemctl daemon-reload
+      It is gone after a restart. KSM lets programs guess each other's memory through timing.
+EOF
+}
+kind=${1:-}
+shift || true
+case $kind in
+    zram | sysctl) value=${1:-}; [[ -n $value ]] || { usage >&2; exit 2; }; shift ;;
+    ksm) value= ;;
+    *) usage >&2; exit 2 ;;
+esac
+[[ ${1:-} == -- ]] && shift
+(($#)) || { usage >&2; exit 2; }
+
+device='' old='' applied=0
+ksm=/sys/kernel/mm/ksm
+write() { echo "$2" | sudo tee "$1" >/dev/null; }
+
+apply() {
+    case $kind in
+        zram)
+            [[ $value =~ ^[0-9]+$ ]] || { echo "error: SIZE_MB must be a number" >&2; exit 2; }
+            sudo modprobe zram
+            device=$(sudo zramctl --find --size "${value}M" --algorithm zstd)
+            applied=1
+            sudo mkswap "$device" >/dev/null
+            sudo swapon --priority 100 "$device"
+            ;;
+        ksm)
+            old=$(<$ksm/run)
+            applied=1
+            write $ksm/run 1
+            ;;
+        sysctl)
+            [[ $value == ?*=?* ]] || { echo "error: use KEY=VALUE" >&2; exit 2; }
+            old=$(sysctl -n "${value%%=*}")
+            applied=1
+            sudo sysctl -q -w "$value"
+            ;;
+    esac
+}
+revert() {
+    ((applied)) || return 0
+    case $kind in
+        zram)
+            if grep -q "^$device " /proc/swaps; then sudo swapoff "$device"; fi
+            sudo zramctl --reset "$device"
+            ;;
+        ksm)
+            write $ksm/run 2 # unmerges everything
+            write $ksm/run "$old"
+            ;;
+        sysctl) sudo sysctl -q -w "${value%%=*}=$old" ;;
+    esac
+    applied=0
+}
+trap revert EXIT
+trap 'exit 130' INT TERM
+
+if [[ $kind == ksm && $(systemctl show "user@$(id -u).service" --property=MemoryKSM --value) != yes ]]; then
+    usage >&2
+    exit 2
+fi
+echo "# before"
+sandcore-measure "$@"
+apply
+echo "# with $kind $value"
+sandcore-measure "$@"
+if [[ $kind == ksm ]]; then
+    echo "# KSM saves $(($(<$ksm/pages_sharing) * $(getconf PAGESIZE) / 1048576)) MiB now, after the clients stopped"
+fi
+revert
+echo "# without it again"
+sandcore-measure "$@"

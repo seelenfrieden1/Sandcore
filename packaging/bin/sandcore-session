@@ -1,0 +1,23 @@
+#!/bin/sh
+# Starts Sway for Sandcore. greetd runs it after login.
+config=${XDG_CONFIG_HOME:-$HOME/.config}/sandcore/sway.conf
+[ -r "$config" ] || config=/etc/sandcore/sway.conf
+export XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland
+
+# The keyboard layout chosen during installation.
+if [ -r /etc/default/keyboard ]; then
+    . /etc/default/keyboard
+    export XKB_DEFAULT_MODEL="${XKBMODEL:-}" XKB_DEFAULT_LAYOUT="${XKBLAYOUT:-us}" \
+        XKB_DEFAULT_VARIANT="${XKBVARIANT:-}" XKB_DEFAULT_OPTIONS="${XKBOPTIONS:-}"
+fi
+
+# Without a GPU (a virtual machine) Sway draws on the CPU.
+if ! ls /dev/dri/renderD* >/dev/null 2>&1; then
+    export WLR_RENDERER=pixman
+fi
+
+# Sway refuses NVIDIA's proprietary driver unless told otherwise.
+if [ -d /sys/module/nvidia_drm ]; then
+    exec sway --unsupported-gpu --config "$config"
+fi
+exec sway --config "$config"

@@ -1,0 +1,43 @@
+#!/bin/bash
+# Opt-in: installs NVIDIA's proprietary driver from Debian's non-free archive.
+set -euo pipefail
+if [[ ${1:-} != --yes ]]; then
+    cat <<'EOF'
+This installs NVIDIA's proprietary driver, with the compiler and kernel headers it needs, in
+place of Mesa's. Debian 13 ships version 550, which is older than the GeForce RTX 50 series.
+Run it on an installed system, not from the live image:
+
+    sudo sandcore-nvidia-install --yes [--open]
+
+--open uses NVIDIA's open kernel module, for cards from the GeForce GTX 16 series on.
+With Secure Boot on, enroll the key DKMS signs the module with, then restart:
+
+    sudo mokutil --import /var/lib/dkms/mok.pub
+EOF
+    exit 2
+fi
+[[ $EUID -eq 0 ]] || { echo "error: run it with sudo" >&2; exit 1; }
+if grep -qw boot=live /proc/cmdline; then
+    echo "error: this is the live image; install Sandcore first" >&2
+    exit 1
+fi
+grep -qx 0x10de /sys/bus/pci/devices/*/vendor || { echo "error: no NVIDIA device found" >&2; exit 1; }
+
+module=nvidia-kernel-dkms
+if [[ ${2:-} == --open ]]; then
+    module=nvidia-open-kernel-dkms
+fi
+if [[ -z $(apt-cache policy nvidia-driver) ]]; then
+    cat > /etc/apt/sources.list.d/sandcore-nvidia.sources <<'EOF'
+Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie trixie-updates
+Components: contrib non-free
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+EOF
+fi
+apt-get update
+apt-get install -y --no-install-recommends linux-headers-amd64 "$module" nvidia-driver nvidia-smi mokutil
+echo 'options nvidia-drm modeset=1' > /etc/modprobe.d/sandcore-nvidia.conf
+update-initramfs -u
+echo "Done. Restart to use the new driver."

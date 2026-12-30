@@ -1,0 +1,39 @@
+#!/bin/bash
+# TEST ONLY. Answers like horizon-launcher so that sandcore's units, budgets and limits can be
+# tested without a Microsoft account, a GPU or Minecraft's files. It never leaves tests/vm.
+set -eu
+[[ ${1:-} == --json ]] && shift
+home=${XDG_DATA_HOME:-$HOME/.local/share}/fake-launcher
+case "${1:-} ${2:-}" in
+    "versions --installed") echo '{"installed":["v-test"],"selected":"v-test"}' ;;
+    "account list")
+        echo '{"accounts":[{"name":"Alex","uuid":"00000000-0000-4000-8000-000000000001","selected":true},
+          {"name":"Steve","uuid":"00000000-0000-4000-8000-000000000002","selected":false}],
+          "sign_in_configured":true,"owner":true}'
+        ;;
+    "instance list")
+        mkdir -p "$home"
+        list=
+        for dir in "$home"/*/; do
+            [[ -d $dir ]] || continue
+            name=$(basename "$dir")
+            list+="${list:+,}{\"name\":\"$name\",\"home\":\"${dir%/}\"}"
+        done
+        echo "[$list]"
+        ;;
+    "instance create")
+        mkdir -p "$home/$3"
+        echo "{\"name\":\"$3\",\"home\":\"$home/$3\"}"
+        ;;
+    "play "* | "server "*)
+        echo "arguments: $*"
+        # A helper in its own session, which only a cgroup still catches.
+        setsid sleep 1000 &
+        if [[ $* == *"--instance hog"* ]]; then
+            sleep 4
+            head -c 900M /dev/zero | tail -c 900M >/dev/null
+        fi
+        while :; do sleep 1; done
+        ;;
+    *) echo "fake-horizon-launcher: unexpected: $*" >&2; exit 2 ;;
+esac

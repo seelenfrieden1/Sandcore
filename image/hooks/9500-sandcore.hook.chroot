@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+systemctl enable greetd.service NetworkManager.service systemd-timesyncd.service
+systemctl set-default graphical.target
+
+# Fail the build rather than ship an image that breaks a promise in the README.
+for file in /usr/bin/sandcore /usr/bin/horizon-launcher /etc/flatpak/remotes.d/flathub.flatpakrepo \
+    /usr/lib/systemd/system/user@.service.d/50-sandcore-delegate.conf; do
+    [ -e "$file" ] || { echo "missing: $file" >&2; exit 1; }
+done
+if command -v java >/dev/null || command -v Xwayland >/dev/null; then
+    echo "Java or Xwayland got into the image" >&2
+    exit 1
+fi
+if ldd /usr/lib/horizon-launcher/horizon-launcher /usr/bin/sandcore | grep 'not found'; then
+    echo "a library is missing" >&2
+    exit 1
+fi
+/usr/bin/sandcore --version

@@ -1,0 +1,117 @@
+# Recommended packages are never installed, so everything wanted is named here with its reason.
+
+# --- Boot and base ---
+# init
+systemd-sysv
+# boots the live image
+live-boot
+# the initramfs part of live-boot
+live-boot-initramfs-tools
+# sets up the live session
+live-config
+# the systemd part of live-config
+live-config-systemd
+# creates the live user
+user-setup
+# administration without a root login
+sudo
+# loads drivers
+kmod
+# device nodes and permissions
+udev
+# compresses the initramfs
+zstd
+# the language chosen in the installer
+locales
+# the keyboard layout chosen in the installer
+keyboard-configuration
+# the same layout on the text console
+console-setup
+# HTTPS
+ca-certificates
+# sign-in tokens and HTTPS need the right time
+systemd-timesyncd
+# Sandcore is configured in text files
+nano
+
+# --- Drivers ---
+# AMD CPU fixes
+amd64-microcode
+# Intel CPU fixes
+intel-microcode
+# AMD GPUs do not start without it
+firmware-amd-graphics
+# Intel GPUs
+firmware-intel-graphics
+# NVIDIA GPUs on the free driver
+firmware-nvidia-graphics
+# smaller network and device firmware
+firmware-misc-nonfree
+# Realtek Ethernet and Wi-Fi
+firmware-realtek
+# Intel Wi-Fi
+firmware-iwlwifi
+# Qualcomm Atheros Wi-Fi
+firmware-atheros
+# MediaTek Wi-Fi
+firmware-mediatek
+# Broadcom Wi-Fi
+firmware-brcm80211
+# sound on recent Intel laptops
+firmware-sof-signed
+# Vulkan, which Horizon draws with
+mesa-vulkan-drivers
+# OpenGL for Sway, and the fallback of Horizon
+libgl1-mesa-dri
+# EGL for Sway
+libegl1
+
+# --- Network ---
+# Ethernet and Wi-Fi, with nmtui to set them up
+network-manager
+# Wi-Fi security
+wpasupplicant
+# the Wi-Fi channels each country allows
+wireless-regdb
+
+# --- Sound ---
+# sound server
+pipewire
+# picks the sound device
+wireplumber
+# the game plays through ALSA
+pipewire-alsa
+# Flatpak apps play through PulseAudio
+pipewire-pulse
+# sound profiles for laptops
+alsa-ucm-conf
+
+# --- Session ---
+# user bus and systemd user manager
+dbus-user-session
+# login sessions, which own the cgroups
+libpam-systemd
+# lets the user manage the network and Flatpaks
+polkitd
+# login manager
+greetd
+# its text login screen
+tuigreet
+# compositor
+sway
+# terminal
+foot
+# a font for terminal, bar and launcher
+fonts-dejavu-core
+# the launcher copies the sign-in code with it
+wl-clipboard
+
+# --- Games ---
+# built from source by build.sh
+horizon-launcher
+# built from source by build.sh
+sandcore
+# sysctl, for the tuning test
+procps
+# reads JSON in the measuring scripts
+jq

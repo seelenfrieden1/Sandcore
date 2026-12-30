@@ -1,0 +1,6 @@
+#!/bin/sh
+# Text for Sway's bar.
+while :; do
+    echo "$(sandcore status --brief 2>&1 | head -n 1)  $(date '+%F %H:%M')"
+    sleep 5
+done

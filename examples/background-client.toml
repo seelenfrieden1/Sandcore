@@ -1,0 +1,13 @@
+# ~/.config/sandcore/instances/bot-1.toml
+name = "bot-1"
+type = "client"
+version = "latest"
+account = "YourSecondPlayerName"
+memory_mb = 2048
+vram_mb = 768
+cpu_weight = 50
+cpu_pinning = "8-15"
+launch_args = []
+autostart = true
+profile = "background"
+connect = "localhost:25565"

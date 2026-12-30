@@ -1,0 +1,10 @@
+# ~/.config/sandcore/instances/lobby.toml
+name = "lobby"
+type = "server"
+version = "latest"
+memory_mb = 3072
+cpu_weight = 200
+autostart = true
+port = 25565
+# You agree to https://aka.ms/MinecraftEULA
+accept_eula = true

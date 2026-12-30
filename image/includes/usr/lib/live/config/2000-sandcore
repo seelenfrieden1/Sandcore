@@ -1,0 +1,15 @@
+#!/bin/sh
+# Logs the live user in. live-config runs this only on the live image, never on an installed system.
+. /usr/lib/live/config.sh
+
+if component_was_executed "sandcore"; then
+	exit 0
+fi
+echo -n " sandcore"
+cat >> /etc/greetd/config.toml <<EOF
+
+[initial_session]
+command = "sandcore-session"
+user = "${LIVE_USERNAME:-user}"
+EOF
+touch /var/lib/live/config/sandcore

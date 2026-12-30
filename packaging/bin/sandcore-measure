@@ -1,0 +1,102 @@
+#!/bin/bash
+# Measures RAM, VRAM, CPU and GPU load for a growing number of running instances.
+set -euo pipefail
+usage() {
+    cat <<'EOF'
+Usage: sandcore-measure [--counts "1 4 8"] [--settle SECONDS] [--sample SECONDS] INSTANCE...
+
+For each count, starts that many of the named instances, lets them settle, samples once a
+second, and prints one tab-separated row. A count with a refused start is the machine's limit
+under the configured budgets: the reason is printed and measuring ends. Stops what it started.
+
+The defaults (12 and 8 seconds) make a one-minute check. Terrain may still be loading then:
+use --settle 90 --sample 60 for figures you base a decision on.
+EOF
+}
+counts="1 4 8" settle=12 sample=8
+names=()
+while (($#)); do
+    case $1 in
+        --counts) counts=${2:?}; shift 2 ;;
+        --settle) settle=${2:?}; shift 2 ;;
+        --sample) sample=${2:?}; shift 2 ;;
+        -h | --help) usage; exit 0 ;;
+        -*) usage >&2; exit 2 ;;
+        *) names+=("$1"); shift ;;
+    esac
+done
+((${#names[@]})) || { usage >&2; exit 2; }
+
+started=()
+stop_started() {
+    local name
+    for name in "${started[@]}"; do sandcore stop "$name" || true; done
+    started=()
+}
+trap stop_started EXIT
+trap 'exit 130' INT TERM
+
+if [[ $(sandcore status --json "${names[@]}" | jq '[.[] | select(.state.main_pid > 0)] | length') != 0 ]]; then
+    echo "error: stop the named instances first" >&2
+    exit 1
+fi
+
+# The amdgpu card with the most memory; empty for other drivers.
+card=$(for f in /sys/class/drm/card[0-9]*/device/mem_info_vram_total; do
+    [[ -r $f ]] && echo "$(<"$f") ${f%/*}"
+done | sort -rn | head -n 1 | cut -d' ' -f2)
+
+# Prints "busy-percent vram-MiB", with - for what no driver reports.
+gpu() {
+    if [[ -n $card ]]; then
+        echo "$(cat "$card/gpu_busy_percent" 2>/dev/null || echo -) $(($(<"$card/mem_info_vram_used") / 1048576))"
+    elif command -v nvidia-smi >/dev/null; then
+        nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits | head -n 1 | tr -d ,
+    else
+        echo "- -"
+    fi
+}
+available() { awk '/^MemAvailable:/ { print int($2 / 1024) }' /proc/meminfo; }
+# Prints "memory-MiB cpu-microseconds" summed over the started instances.
+usage_now() {
+    sandcore status --json "${started[@]}" |
+        jq -r '[(map(.limits.memory_current_mb // 0) | add), (map(.limits.cpu_usage_usec // 0) | add)] | join(" ")'
+}
+
+read -r _ base_vram < <(gpu)
+base_ram=$(available)
+printf 'instances\tram_mb\tsystem_ram_mb\tcpu_cores\tgpu_busy_pct\tvram_mb\n'
+for count in $counts; do
+    if ((count > ${#names[@]})); then
+        echo "skipped $count: only ${#names[@]} instances were named" >&2
+        continue
+    fi
+    while ((${#started[@]} < count)); do
+        next=${names[${#started[@]}]}
+        if ! sandcore start "$next" >&2; then
+            echo "limit: ${#started[@]} instances run, $next was refused" >&2
+            exit 0
+        fi
+        started+=("$next")
+    done
+    sleep "$settle"
+    read -r _ cpu0 < <(usage_now)
+    t0=$(date +%s%N) busy=0 busy_n=0
+    for ((i = 0; i < sample; i++)); do
+        sleep 1
+        read -r b _ < <(gpu)
+        if [[ $b != - ]]; then busy=$((busy + b)) busy_n=$((busy_n + 1)); fi
+    done
+    read -r ram cpu1 < <(usage_now)
+    t1=$(date +%s%N)
+    read -r _ vram < <(gpu)
+    alive=$(sandcore status --json "${started[@]}" | jq '[.[] | select(.state.active == "active")] | length')
+    if ((alive != count)); then
+        echo "limit: $((count - alive)) of $count instances ended while measuring; see sandcore status" >&2
+        exit 1
+    fi
+    cores=$(awk -v c=$((cpu1 - cpu0)) -v t=$((t1 - t0)) 'BEGIN { printf "%.2f", c * 1000 / t }')
+    printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$count" "$ram" "$((base_ram - $(available)))" "$cores" \
+        "$( ((busy_n)) && echo $((busy / busy_n)) || echo - )" \
+        "$( [[ $vram == - ]] && echo - || echo $((vram - base_vram)) )"
+done

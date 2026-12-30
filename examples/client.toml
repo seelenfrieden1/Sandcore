@@ -1,0 +1,10 @@
+# ~/.config/sandcore/instances/main.toml
+name = "main"
+type = "client"
+version = "latest"
+account = "YourPlayerName"
+memory_mb = 4096
+cpu_weight = 400
+cpu_pinning = "0-7"
+launch_args = []
+autostart = false

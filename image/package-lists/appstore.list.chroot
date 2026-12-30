@@ -1,0 +1,11 @@
+# Delete this file to build without an app store.
+# the store
+gnome-software
+# lets it install Flatpaks
+gnome-software-plugin-flatpak
+# runs them
+flatpak
+# Flatpaks reach files and links through portals
+xdg-desktop-portal
+# file chooser and settings portals
+xdg-desktop-portal-gtk

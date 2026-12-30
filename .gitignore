@@ -1,0 +1,6 @@
+/work/
+/out/
+/build.local.env
+/sandcore/target/
+__pycache__/
+/logs/
