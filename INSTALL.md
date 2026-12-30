@@ -1,8 +1,8 @@
 # Installing Sandcore next to Windows
 
-> **Not yet.** Wait until the newest run on the repository's *Actions* page is green, including
-> `vm (dualboot)`. Those tests use virtual PCs. No one has tried Sandcore on a real PC or next to a
-> real Windows so far.
+> **What is tested:** installing, starting both systems from the menu, and Secure Boot, on virtual PCs
+> with a stand-in for Windows. Nobody has tried it on a real PC or next to a real Windows yet, so
+> step 1 (backup) and step 4 (trying it first) are not optional.
 
 For a PC with UEFI and Windows 11. German menu texts are in brackets. Plan about an hour.
 
@@ -37,8 +37,8 @@ If Windows offers much less than you asked for, stop here. Do not use other part
 
 **This erases the whole stick.** 8 GB or more is enough.
 
-1. Sign in to GitHub, open the newest green run on the *Actions* page and download `sandcore-iso`
-   at the bottom. Unpack the ZIP file.
+1. Sign in to GitHub, open the [tested build](https://github.com/seelenfrieden1/Sandcore/actions/runs/52787134312)
+   and download `sandcore-iso` at the bottom (kept until 13 January 2027). Unpack the ZIP file.
 2. Get Rufus from https://rufus.ie and start it.
 3. Choose the stick, check its size and letter twice, and choose `sandcore-amd64.iso`.
 4. Press *Start*. When Rufus asks how to write it, choose **DD image mode** (DD-Image-Modus).
