@@ -27,6 +27,9 @@ home=$(getent passwd 1000 | cut -d: -f6)
 # Stopped at once: it would download the launcher and ask Microsoft for a sign-in code.
 pgrep -f sandcore-setup >/dev/null && pass "the setup assistant opens by itself" || fail "no setup assistant"
 pkill -f sandcore-setup
+pkill -f sandcore-official-launcher
+sleep 1
+as_user sandcore-official-launcher --remove # it may have been that fast
 
 echo "== real launcher"
 if as_user horizon-launcher --json account list; then pass "launcher runs"; else fail "launcher does not run"; fi

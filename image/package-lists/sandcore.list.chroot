@@ -27,6 +27,10 @@ locales
 keyboard-configuration
 # the same layout on the text console
 console-setup
+# installing packages fails in other languages than English without it
+debconf-i18n
+# checks the EFI boot partition at startup
+dosfstools
 # HTTPS
 ca-certificates
 # Downloads Horizon's own launcher (sandcore-official-launcher).
@@ -79,6 +83,8 @@ wireless-regdb
 # --- Sound ---
 # sound server
 pipewire
+# keeps the sound smooth while the CPU is busy
+rtkit
 # picks the sound device
 wireplumber
 # the game plays through ALSA

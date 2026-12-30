@@ -30,8 +30,10 @@ if [[ $phase == first ]]; then
     grep -q 'XKBLAYOUT="de"' /etc/default/keyboard && pass "keyboard layout kept" || fail "keyboard layout"
     apt-get check -qq && pass "packages are consistent" || fail "packages"
     grep -rhE '^(deb|URIs|Suites)' /etc/apt/sources.list /etc/apt/sources.list.d
-    grep -rqE '^deb cdrom' /etc/apt/sources.list /etc/apt/sources.list.d && fail "updates want the USB stick" ||
+    grep -rqE '^deb cdrom|^URIs: *cdrom' /etc/apt/sources.list /etc/apt/sources.list.d && fail "updates want the USB stick" ||
         pass "updates do not need the USB stick"
+    nm-online -q -t 60
+    grep -q trixie-security /etc/apt/sources.list.d/debian.sources && pass "security updates are set up" || fail "no security updates"
     apt-get update -qq && pass "package lists load" || fail "package lists"
     apt-cache policy linux-image-amd64 | grep -q 'Candidate:.*bpo13' && pass "driver updates arrive" ||
         fail "no driver updates"
