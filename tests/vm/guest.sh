@@ -24,6 +24,10 @@ as_user() {
 }
 home=$(getent passwd 1000 | cut -d: -f6)
 
+# Stopped at once: it would download the launcher and ask Microsoft for a sign-in code.
+pgrep -f sandcore-setup >/dev/null && pass "the setup assistant opens by itself" || fail "no setup assistant"
+pkill -f sandcore-setup
+
 echo "== real launcher"
 if as_user horizon-launcher --json account list; then pass "launcher runs"; else fail "launcher does not run"; fi
 
@@ -53,10 +57,8 @@ as_user sandcore-official-launcher --remove && [[ ! -e $official ]] && pass "rem
 echo "== setup assistant"
 echo "INFO kernel and drivers: $(dpkg-query -W -f '${Package} ${Version}  ' linux-image-amd64 mesa-vulkan-drivers firmware-amd-graphics)"
 grep -q 'XKBLAYOUT="de"' /etc/default/keyboard && pass "keyboard layout" || fail "keyboard layout"
-pgrep -f sandcore-setup >/dev/null && pass "it opens by itself" || fail "it does not open"
-pkill -f sandcore-setup
 # A stand-in that remembers what was done and fails the first sign-in.
-mkdir -p /run/stub && cat > /run/stub/horizon-launcher <<'EOF'
+mkdir -p /usr/local/stub && cat > /usr/local/stub/horizon-launcher <<'EOF'
 #!/bin/bash
 did=/tmp/stub-launcher
 echo "$*" >> $did.log
@@ -69,13 +71,13 @@ case "$*" in
     "install latest") touch $did.version ;;
 esac
 EOF
-chmod 755 /run/stub/horizon-launcher
-as_user env PATH=/run/stub:/usr/bin:/bin sandcore-setup <<<$'\nn\n' | tail -25
+chmod 755 /usr/local/stub/horizon-launcher
+as_user env PATH=/usr/local/stub:/usr/bin:/bin sandcore-setup <<<$'\nn' | tail -25
 check "steps" "account sign-in,account sign-in,install latest,prepare --download" \
     "$(grep -v json /tmp/stub-launcher.log | paste -sd,)"
 [[ -e $home/.local/state/sandcore/setup-done ]] && pass "it finishes" || fail "it does not finish"
 grep -q 'account = "Alex"' "$home/.config/sandcore/instances/main.toml" && pass "first instance" || fail "no first instance"
-as_user env PATH=/run/stub:/usr/bin:/bin sandcore-setup <<<n >/dev/null
+as_user env PATH=/usr/local/stub:/usr/bin:/bin sandcore-setup <<<n >/dev/null
 check "steps repeated by a second run" 4 "$(grep -vc json /tmp/stub-launcher.log)"
 rm "$home/.config/sandcore/instances/main.toml"
 

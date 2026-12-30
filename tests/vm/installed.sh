@@ -44,8 +44,13 @@ if [[ $phase == first ]]; then
         sleep 1
     done
     [[ -S /run/user/1000/wayland-1 ]] && pass "login starts Sway" || fail "login did not start Sway"
-    sleep 5
+    for _ in $(seq 20); do
+        pgrep -f sandcore-setup >/dev/null && break
+        sleep 0.5
+    done
     pgrep -f sandcore-setup >/dev/null && pass "the setup assistant opens" || fail "no setup assistant"
+    # Before it asks Microsoft for a sign-in code.
+    pkill -f sandcore-setup
     windows=$(grep -o "Windows Boot Manager[^']*" /boot/grub/grub.cfg | head -1)
     [[ -n $windows ]] && pass "boot menu offers: $windows" || fail "Windows is not in the boot menu"
     grub-reboot "$windows" && pass "Windows chosen for the next start" || fail "grub-reboot"
