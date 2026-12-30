@@ -29,6 +29,8 @@ keyboard-configuration
 console-setup
 # HTTPS
 ca-certificates
+# Downloads Horizon's own launcher (sandcore-official-launcher).
+curl
 # sign-in tokens and HTTPS need the right time
 systemd-timesyncd
 # Sandcore is configured in text files

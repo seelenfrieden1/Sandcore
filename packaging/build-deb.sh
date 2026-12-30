@@ -12,6 +12,8 @@ install -m755 "$here"/bin/* "$tree/usr/bin/"
 install -Dm644 "$here/etc/sway.conf" "$tree/etc/sandcore/sway.conf"
 install -Dm644 "$here/systemd/user-delegate.conf" \
   "$tree/usr/lib/systemd/system/user@.service.d/50-sandcore-delegate.conf"
+mkdir -p "$tree/usr/share/sandcore"
+grep '^OFFICIAL_LAUNCHER_' "$here/../versions.env" > "$tree/usr/share/sandcore/official-launcher.env"
 doc=$tree/usr/share/doc/sandcore
 mkdir -p "$doc/examples"
 install -m644 "$here"/../examples/*.toml "$doc/examples/"
@@ -33,7 +35,7 @@ Maintainer: Sandcore <root@localhost>
 Section: games
 Priority: optional
 Installed-Size: $(du -sk --exclude=DEBIAN "$tree" | cut -f1)
-Depends: $linked, dbus-user-session, foot, horizon-launcher, jq, libpam-systemd, procps, sway, systemd (>= 257)
+Depends: $linked, ca-certificates, curl, dbus-user-session, foot, horizon-launcher, jq, libpam-systemd, procps, sway, systemd (>= 257)
 Description: Runs many Horizon clients and servers at once
  Starts each instance in its own systemd unit with enforced memory and CPU
  limits, refuses starts that would exceed the RAM or VRAM budget, and tiles the

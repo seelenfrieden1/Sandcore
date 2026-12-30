@@ -25,6 +25,29 @@ home=$(getent passwd 1000 | cut -d: -f6)
 echo "== real launcher"
 if as_user horizon-launcher --json account list; then pass "launcher runs"; else fail "launcher does not run"; fi
 
+echo "== Horizon's own launcher"
+nm-online -q -t 60
+# Without a network, so that nothing reaches Microsoft: the answer shows whether sign-in is built in.
+sign_in() {
+    unshare --net timeout 30 runuser -u "$user" -- env "HOME=$home" XDG_RUNTIME_DIR=/run/user/1000 \
+        horizon-launcher account sign-in 2>&1
+}
+official=$home/.local/share/sandcore/official-launcher/horizon-launcher
+pins=/usr/share/sandcore/official-launcher.env
+answer=$(sign_in)
+echo "own build: $answer"
+cp "$pins" /run/pins
+sed -i 's/^OFFICIAL_LAUNCHER_SHA256=.*/OFFICIAL_LAUNCHER_SHA256=0000000000000000000000000000000000000000000000000000000000000000/' "$pins"
+message=$(as_user sandcore-official-launcher 2>&1)
+[[ $message == *"expected checksum"* && ! -e $official ]] && pass "wrong checksum refused" || fail "wrong checksum: $message"
+cp /run/pins "$pins"
+as_user sandcore-official-launcher && [[ -x $official ]] && pass "installed" || fail "not installed"
+as_user horizon-launcher --json account list && pass "it runs" || fail "it does not run"
+answer=$(sign_in)
+echo "Horizon's: $answer"
+[[ -n $answer && $answer != *HORIZON_MSA_CLIENT_ID* ]] && pass "it has Microsoft sign-in" || fail "no sign-in"
+as_user sandcore-official-launcher --remove && [[ ! -e $official ]] && pass "removed" || fail "not removed"
+
 echo "== instances"
 install -m755 "$here/fake-horizon-launcher" /usr/local/bin/fake-horizon-launcher
 as_user mkdir -p "$home/.config/sandcore"

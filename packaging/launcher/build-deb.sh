@@ -14,6 +14,9 @@ cat > "$tree/usr/bin/horizon-launcher" <<'EOF'
 #!/bin/sh
 export HORIZON_LAUNCHER_NO_SELF_UPDATE=1
 export HORIZON_LAUNCHER_DESKTOP_EXEC=/usr/bin/horizon-launcher
+# Horizon's own release, if this user installed it with sandcore-official-launcher.
+official=${XDG_DATA_HOME:-$HOME/.local/share}/sandcore/official-launcher/horizon-launcher
+[ ! -x "$official" ] || exec "$official" "$@"
 exec /usr/lib/horizon-launcher/horizon-launcher "$@"
 EOF
 chmod 755 "$tree/usr/bin/horizon-launcher"

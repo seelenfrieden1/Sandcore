@@ -30,7 +30,13 @@ repository file, the last two by SHA-256. apt packages are the current ones of D
 `horizon-launcher`, `packaging/linux/horizon-launcher.desktop` and `packaging/icons/hicolor`.
 
 **Client ID:** Horizon's `docs/forking.md` does not allow other builds to use Horizon's own ID.
-Without an ID of yours that Mojang has approved, nobody can sign in and no client can start.
+Without an ID of yours that Mojang has approved, nobody can sign in with the launcher in the ISO.
+
+**Horizon's own launcher:** `sandcore-official-launcher` downloads Horizon's unmodified release
+from Horizon's page, checks it against the SHA-256 in `versions.env` and installs it for the
+current user; `horizon-launcher` and `sandcore` then use it. It has Horizon's sign-in. The ISO
+does not contain it, `--remove` undoes it, and the live system forgets it on shutdown. It stays at the pinned
+version, because its updater is off. Ask the Horizon project before you publish a system that relies on it.
 
 **On GitHub:** `.github/workflows/build.yml` runs the same `build.sh` in a Debian 13 container on
 every push, tests the ISO in QEMU and keeps it as an artifact. The repository variable
@@ -52,6 +58,7 @@ every push, tests the ISO in QEMU and keeps it as an artifact. The repository va
 
 ```sh
 nmtui                                   # Wi-Fi
+sandcore-official-launcher              # Horizon's own launcher, if the ISO has no client ID
 horizon-launcher install latest         # Horizon's signed release
 horizon-launcher account sign-in        # once for each account; the code works on any device
 horizon-launcher prepare --download     # Minecraft's files from Mojang, for an owner

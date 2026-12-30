@@ -1,0 +1,41 @@
+#!/bin/bash
+# Opt-in: downloads Horizon's own, unmodified launcher from Horizon's release page for this user.
+# Unlike the launcher built with Sandcore, it has Horizon's Microsoft sign-in.
+set -euo pipefail
+. /usr/share/sandcore/official-launcher.env
+dir=${XDG_DATA_HOME:-$HOME/.local/share}/sandcore/official-launcher
+program=$dir/horizon-launcher
+
+case ${1:-} in
+    "") ;;
+    --remove)
+        rm -f "${program:?}"
+        echo "Removed. horizon-launcher is Sandcore's own build again."
+        exit 0
+        ;;
+    *)
+        echo "usage: sandcore-official-launcher [--remove]" >&2
+        exit 2
+        ;;
+esac
+[[ $EUID -ne 0 ]] || { echo "error: run it as the user who plays, without sudo" >&2; exit 1; }
+
+mkdir -p "$dir"
+temp=$(mktemp -d "$dir/download.XXXXXX")
+trap 'rm -rf "${temp:?}"' EXIT
+echo "Downloading Horizon's launcher $OFFICIAL_LAUNCHER_VERSION from"
+echo "$OFFICIAL_LAUNCHER_URL"
+curl --fail --location --proto '=https' --proto-redir '=https' --retry 3 --silent --show-error \
+    --output "$temp/launcher.tar.gz" "$OFFICIAL_LAUNCHER_URL"
+if ! echo "$OFFICIAL_LAUNCHER_SHA256  $temp/launcher.tar.gz" | sha256sum --check --status; then
+    echo "error: the download does not have the expected checksum; nothing was installed" >&2
+    exit 1
+fi
+tar --extract --gzip --no-same-owner --file "$temp/launcher.tar.gz" --directory "$temp" horizon-launcher
+chmod 755 "$temp/horizon-launcher"
+if ldd "$temp/horizon-launcher" | grep 'not found' >&2; then
+    echo "error: this system lacks a library the launcher needs; nothing was installed" >&2
+    exit 1
+fi
+mv -f "$temp/horizon-launcher" "$program"
+echo "Checksum correct, installed. Next: horizon-launcher account sign-in"
