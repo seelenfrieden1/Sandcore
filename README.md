@@ -105,7 +105,7 @@ if they are not the configured ones. An instance that goes over its memory is ki
 
 **Budgets.** A start is refused, with the numbers, when the limits of running instances plus the
 new one exceed RAM less `reserve_ram_mb`, when too little memory is free now, or when clients'
-`vram_mb` exceed video memory less `reserve_vram_mb`. Linux 6.12 cannot limit VRAM per process:
+`vram_mb` exceed video memory less `reserve_vram_mb`. Sandcore does not limit VRAM per process:
 this is a check before the start, not a limit. The defaults (1536 MB, 768 MB in the background)
 are guesses until measured. GPUs that report no memory of their own count against RAM.
 

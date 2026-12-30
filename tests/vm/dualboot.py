@@ -2,7 +2,7 @@
 """Installs Sandcore from the ISO next to a stand-in for Windows and checks what happened to it.
 
     sudo apt-get install --no-install-recommends qemu-system-x86 ovmf python3 python3-virt-firmware \\
-        grub-common grub-efi-amd64-bin ntfs-3g dosfstools e2fsprogs mtools fdisk xorriso cpio sbsigntool
+        grub-common grub-efi-amd64-bin ntfs-3g dosfstools e2fsprogs mtools fdisk xorriso cpio sbsigntool tzdata
     sudo python3 tests/vm/dualboot.py out/sandcore-amd64.iso
 
 One disk has free space: the installer must use only that, and both systems must start afterwards.
@@ -11,6 +11,7 @@ place is taken by partitions of the same types and an EFI program that says it w
 """
 import argparse
 import contextlib
+import datetime
 import hashlib
 import json
 import pathlib
@@ -21,6 +22,7 @@ import sys
 import tempfile
 import threading
 import time
+import zoneinfo
 
 from run import HERE, OVMF, UNIT, WANT, credential, uefi
 
@@ -146,9 +148,11 @@ class Machine:
         self.log.write_text("")
         self.last_picture = None
         self.monitor = temp / f"{name}.qmp"
+        # Windows keeps the PC's clock in local time.
+        clock = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Berlin")).strftime("%Y-%m-%dT%H:%M:%S")
         self.process = subprocess.Popen([
             "qemu-system-x86_64", "-machine", "q35,accel=kvm:tcg", "-cpu", "max", "-smp", "2",
-            "-m", "4096", "-display", "none", "-vga", "virtio", "-no-reboot",
+            "-m", "4096", "-rtc", f"base={clock}", "-display", "none", "-vga", "virtio", "-no-reboot",
             "-serial", f"file:{self.log}", "-qmp", f"unix:{self.monitor},server=on,wait=off",
             "-nic", "user,model=virtio-net-pci",
             "-drive", f"file={disk},format=raw,if=none,id=disk,discard=unmap",
@@ -356,9 +360,13 @@ def run(args, temp):
     report(secure)
     check("INFO SecureBoot=1" in secure.text() and "SANDCORE-TEST-END failures=0" in secure.text(),
           "the installed system starts with Secure Boot on")
-    shim = temp / "shim.efi"
-    shim.write_bytes(tool("mcopy", "-i", f"{disk}@@{parts['esp'][0]}", "::/EFI/debian/shimx64.efi", "-"))
-    print(tool("sbverify", "--list", shim, stderr=subprocess.STDOUT).decode())
+    where = f"{disk}@@{parts['esp'][0]}"
+    signed = subprocess.run(["mdir", "-i", where, "::/EFI/debian/shimx64.efi"], stdout=subprocess.DEVNULL).returncode == 0
+    check(signed, "the boot program for Secure Boot is installed")
+    if signed:
+        shim = temp / "shim.efi"
+        shim.write_bytes(tool("mcopy", "-i", where, "::/EFI/debian/shimx64.efi", "-"))
+        print(tool("sbverify", "--list", shim, stderr=subprocess.STDOUT).decode())
     compare(before, state(disk, parts), "at the end")
 
 

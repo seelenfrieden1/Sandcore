@@ -34,6 +34,7 @@ if [[ $phase == first ]]; then
         pass "updates do not need the USB stick"
     nm-online -q -t 60
     grep -q trixie-security /etc/apt/sources.list.d/debian.sources && pass "security updates are set up" || fail "no security updates"
+    echo "INFO clock: $(date) $(timedatectl show -p NTPSynchronized)"
     apt-get update -qq && pass "package lists load" || fail "package lists"
     apt-cache policy linux-image-amd64 | grep -q 'Candidate:.*bpo13' && pass "driver updates arrive" ||
         fail "no driver updates"
@@ -55,7 +56,7 @@ if [[ $phase == first ]]; then
     pkill -f sandcore-setup
     windows=$(grep -o "Windows Boot Manager[^']*" /boot/grub/grub.cfg | head -1)
     [[ -n $windows ]] && pass "boot menu offers: $windows" || fail "Windows is not in the boot menu"
-    grub-reboot "$windows" && pass "Windows chosen for the next start" || fail "grub-reboot"
+    [[ -n $windows ]] && grub-reboot "$windows" && pass "Windows chosen for the next start" || fail "grub-reboot"
 fi
 echo "INFO failed units: $(systemctl --failed --no-legend --plain | cut -d' ' -f1 | tr '\n' ' ')"
 echo "SANDCORE-TEST-END failures=$failures"

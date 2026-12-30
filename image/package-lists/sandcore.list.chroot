@@ -31,6 +31,13 @@ console-setup
 debconf-i18n
 # checks the EFI boot partition at startup
 dosfstools
+# The installer relies on "recommended" packages for these three, and those are switched off here:
+# the boot menu program that Secure Boot accepts
+grub-efi-amd64-signed
+# finds Windows for the boot menu
+os-prober
+# shows and repairs the PC's list of boot entries
+efibootmgr
 # HTTPS
 ca-certificates
 # Downloads Horizon's own launcher (sandcore-official-launcher).

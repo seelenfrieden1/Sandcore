@@ -108,7 +108,7 @@ jobs:
           - name: dualboot
             packages: >-
               python3-virt-firmware grub-common grub-efi-amd64-bin ntfs-3g dosfstools e2fsprogs mtools
-              fdisk xorriso cpio sbsigntool
+              fdisk xorriso cpio sbsigntool tzdata
             command: python3 tests/vm/dualboot.py out/sandcore-amd64.iso --logs logs
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
