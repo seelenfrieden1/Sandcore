@@ -15,6 +15,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Is a client ID set
+        run: |
+          mkdir -p logs
+          if [ -z "$ID" ]; then state=missing
+          elif [[ $ID =~ ^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$ ]]; then state=ok
+          else state=malformed; fi
+          echo "client ID: $state" | tee logs/client-id.txt
+        env:
+          ID: ${{ vars.HORIZON_MSA_CLIENT_ID }}
       - name: Format, clippy, tests, shellcheck
         run: |
           mkdir -p logs
