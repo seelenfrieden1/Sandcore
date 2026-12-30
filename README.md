@@ -159,13 +159,23 @@ What Sandcore relies on was read in upstream's source at the pinned commit. A fo
 `instance list` and `create`, `account list` and `versions --installed`, all with `--json`.
 Without the `server` command, clients still work but servers do not start.
 
+## Verified
+
+GitHub Actions run 52650963162 (2026-12-30) built the ISO and both `.deb` files with `build.sh`
+and booted the live system in QEMU, by BIOS and by UEFI. All 33 checks passed each time: Sway starts,
+the real launcher runs, three instances start with the cgroup limits they were given (read back
+from the kernel), an instance over budget is refused, one over its memory limit is killed
+without touching the others, and stopping leaves no process behind. The instances ran a
+stand-in for the game, not Horizon itself.
+
+In that VM the idle system used 639 to 658 MiB of RAM; GNOME Software's own process group
+used 156 to 159 MiB.
+
 ## Not verified
 
-- `build.sh`, both `.deb` files, the ISO, the installer and Secure Boot: never run.
-- `tests/vm/run.py` and `guest.sh`: only their syntax is checked.
-- `sandcore` against a real systemd, Sway and launcher.
-- Real clients: sign-in, several accounts at once, rendering, the grid with game windows.
+- Installing to a disk, and Secure Boot.
+- Any real hardware: graphics, sound, Wi-Fi.
+- Real clients and servers: sign-in, several accounts at once, rendering, the grid with game windows.
 - RAM, VRAM, CPU and GPU figures for 1, 4 and 8 clients, the machine's limit, and any effect of
   zram, KSM or sysctl changes.
-- Idle memory of the system and the app store.
 - The NVIDIA script.
