@@ -62,9 +62,9 @@ Windows starts as before.
    Never the entry "on its own": that one can erase the whole disk.
 2. Choose your language, country and keyboard.
 3. Enter your name and a password. You need it for every login.
-4. At the partitioning, keep the choice that uses the **largest free space** (größter freier Speicher).
+4. At the partitioning, keep the choice that uses the **largest free space** (größten freien Speicherbereich verwenden).
 5. Read the summary before you confirm. It must say that only **two** partitions are formatted:
-   one **ext4** and one **swap**. If it names any other, or an NTFS partition, choose *No* and switch off.
+   one **ext4** and one **swap** ("als ext4", "als Swap"). If it names any other, or an NTFS partition, choose *No* and switch off.
 6. Wait until it asks you to restart, and remove the stick.
 
 ## 6. First start
