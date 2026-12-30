@@ -10,6 +10,7 @@ The other has none: the installer must stop and change nothing. Windows itself i
 place is taken by partitions of the same types and an EFI program that says it was started.
 """
 import argparse
+import contextlib
 import hashlib
 import json
 import pathlib
@@ -34,12 +35,6 @@ STARTED = "FAKE-WINDOWS-STARTED"
 ANSWERS = """d-i debian-installer/locale string de_DE.UTF-8
 d-i keyboard-configuration/xkb-keymap select de
 d-i netcfg/choose_interface select auto
-d-i netcfg/get_hostname string sandcore
-d-i netcfg/get_domain string
-d-i mirror/country string manual
-d-i mirror/http/hostname string deb.debian.org
-d-i mirror/http/directory string /debian
-d-i mirror/http/proxy string
 d-i passwd/user-fullname string Test
 d-i passwd/username string test
 d-i passwd/user-password password test
@@ -149,6 +144,7 @@ class Machine:
     def __init__(self, name, disk, variables, logs, temp, secure=False, extra=()):
         self.log = logs / f"dualboot-{name}.log"
         self.log.write_text("")
+        self.last_picture = None
         self.monitor = temp / f"{name}.qmp"
         self.process = subprocess.Popen([
             "qemu-system-x86_64", "-machine", "q35,accel=kvm:tcg", "-cpu", "max", "-smp", "2",
@@ -178,17 +174,34 @@ class Machine:
             self.process.kill()
         self.process.wait()
 
-    def type(self, keys):
+    def command(self, commands, pause=0.0):
         with socket.socket(socket.AF_UNIX) as s:
             s.connect(str(self.monitor))
             stream = s.makefile("rw")
             stream.readline()
-            for command in [{"execute": "qmp_capabilities"}] + [
-                {"execute": "send-key", "arguments": {"keys": [{"type": "qcode", "data": key}]}} for key in keys
-            ]:
+            for command in [{"execute": "qmp_capabilities"}, *commands]:
                 stream.write(json.dumps(command) + "\n")
                 stream.flush()
-                time.sleep(1.5 if command.get("arguments", {}).get("keys", [{}])[0].get("data") == "ret" else 0.3)
+                while "return" not in (answer := json.loads(stream.readline())):
+                    if "error" in answer:
+                        raise RuntimeError(answer["error"])
+                time.sleep(pause)
+
+    def type(self, keys):
+        for key in keys:
+            self.command([{"execute": "send-key", "arguments": {"keys": [{"type": "qcode", "data": key}]}}])
+            time.sleep(2 if key == "ret" else 0.3)
+
+    def picture(self, name):
+        """Saves the screen, unless it looks like the last one."""
+        path = self.log.with_name(f"{self.log.stem}-{name}.png")
+        with contextlib.suppress(OSError, RuntimeError, ValueError):
+            self.command([{"execute": "screendump", "arguments": {"filename": str(path.resolve()), "format": "png"}}])
+        if path.exists():
+            data = path.read_bytes()
+            if data == self.last_picture:
+                path.unlink()
+            self.last_picture = data
 
 
 def installer(iso, temp):
@@ -208,17 +221,22 @@ def installer(iso, temp):
     initrd.chmod(0o644)
     data = initrd.read_bytes()
     initrd.write_bytes(data + b"\0" * (-len(data) % 4) + extra)
-    line = line.replace("--- quiet", "") + " priority=critical DEBIAN_FRONTEND=text log_host=10.0.2.2 console=ttyS0"
+    line = line.replace("--- quiet", "") + " priority=critical DEBCONF_DEBUG=developer log_host=10.0.2.2"
     print("menu entry:", line, flush=True)
     return ["-kernel", str(target / "vmlinuz"), "-initrd", str(initrd), "-append", line,
             "-device", "qemu-xhci", "-drive", f"file={iso},format=raw,if=none,id=stick,readonly=on",
             "-device", "usb-storage,drive=stick"]
 
 
-def receive_syslog(path):
-    """The installers send their system log here (log_host)."""
+def with_port(extra, port):
+    """The same boot, with its system log sent to PORT."""
+    return [x.replace("log_host=10.0.2.2", f"log_host=10.0.2.2 log_port={port}") for x in extra]
+
+
+def receive_syslog(path, port):
+    """An installer sends its system log here (log_host)."""
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s, open(path, "wb", buffering=0) as log:
-        s.bind(("127.0.0.1", 514))
+        s.bind(("127.0.0.1", port))
         while True:
             log.write(s.recv(65536).rstrip() + b"\n")
 
@@ -274,13 +292,28 @@ def run(args, temp):
     for target in (variables, full_variables):
         shutil.copy(OVMF / "OVMF_VARS_4M.fd", target)
 
-    threading.Thread(target=receive_syslog, args=(args.logs / "dualboot-syslog.log",), daemon=True).start()
+    logs = {5514: args.logs / "dualboot-install-syslog.log", 5515: args.logs / "dualboot-nospace-syslog.log"}
+    for port, path in logs.items():
+        threading.Thread(target=receive_syslog, args=(path, port), daemon=True).start()
     extra = installer(args.iso.resolve(), temp)
     print("== installing: one disk with free space, one without", flush=True)
-    good = Machine("install", disk, variables, args.logs, temp, extra=extra)
-    bad = Machine("nospace", full, full_variables, args.logs, temp, extra=extra)
+    good = Machine("install", disk, variables, args.logs, temp, extra=with_port(extra, 5514))
+    bad = Machine("nospace", full, full_variables, args.logs, temp, extra=with_port(extra, 5515))
     began = time.monotonic()
-    finished = good.wait(args.install_timeout)
+    finished, last_log, quiet = False, b"", 0
+    for number in range(args.install_timeout // 15):
+        finished = good.wait(15)
+        if number < 24:
+            bad.picture(f"{number:03}")
+        if finished:
+            break
+        good.picture(f"{number:03}")
+        log = logs[5514].read_bytes()
+        quiet = quiet + 1 if log == last_log else 0
+        last_log = log
+        if quiet >= 24:
+            print("INFO the installer's log has been silent for 6 minutes, giving up", flush=True)
+            break
     print(f"INFO installing took {time.monotonic() - began:.0f} s", flush=True)
     good.stop()
     # By now the other one has long reached the partitioning and waits there.
@@ -288,8 +321,11 @@ def run(args, temp):
     bad.stop()
     check(asked, "without free space the installer stops and asks")
     check(digest(full, 0, full.stat().st_size) == full_whole, "without free space nothing is written to the disk")
-    offered = bad.text().lower()
-    check("entire disk" not in offered and "gesamte" not in offered and "vollst" not in offered,
+    log = logs[5515].read_text(errors="replace")
+    choices = [x for x in log.splitlines() if "init_automatically_partition" in x and "hoices" in x.lower()]
+    print("\n".join(choices[:6]))
+    check("partman" in log, "without free space the installer got as far as the partitioning")
+    check(not any("some_device" in x or "lvm" in x.lower() for x in choices),
           "erasing the whole disk is not offered")
     check(finished, "the installation finishes")
     print(tool("sfdisk", "--list", disk).decode(), flush=True)

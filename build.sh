@@ -123,18 +123,22 @@ lb config \
   --firmware-binary true \
   --security true \
   --updates true \
+  --backports true \
   --binary-image iso-hybrid \
   --bootloaders "syslinux,grub-efi" \
   --uefi-secure-boot enable \
   --debian-installer live \
   --debian-installer-gui false \
   --bootappend-install "file=/cdrom/install/sandcore.cfg" \
-  --bootappend-live "boot=live components quiet hostname=sandcore" \
+  --bootappend-live "boot=live components quiet hostname=sandcore keyboard-layouts=$LIVE_KEYBOARD" \
   --image-name sandcore \
   --iso-application Sandcore \
   --iso-volume SANDCORE \
   --memtest none
 includes=config/includes.chroot_after_packages
+early=config/includes.chroot_before_packages
+mkdir -p "$early"
+cp -R "$root"/image/includes-early/. "$early/"
 cp "$root"/image/package-lists/*.list.chroot config/package-lists/
 cp "$root"/image/hooks/*.hook.chroot config/hooks/normal/
 cp "$out"/*.deb config/packages.chroot/
@@ -144,9 +148,9 @@ cp -R "$root"/image/binary/. config/includes.binary/
 cp -R "$root"/image/includes/. "$includes/"
 install -Dm644 "$work/download/flathub.flatpakrepo" "$includes/etc/flatpak/remotes.d/flathub.flatpakrepo"
 # The checkout may come from a file system without Unix modes.
-chown -R root:root "$includes"
-find "$includes" -type d -exec chmod 755 {} +
-find "$includes" -type f -exec chmod 644 {} +
+chown -R root:root "$includes" "$early"
+find "$includes" "$early" -type d -exec chmod 755 {} +
+find "$includes" "$early" -type f -exec chmod 644 {} +
 chmod 755 "$includes/usr/lib/live/config/2000-sandcore"
 lb build 2>&1 | tee "$out/live-build.log"
 

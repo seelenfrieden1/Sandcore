@@ -8,15 +8,16 @@ tree=$stage/tree
 install -Dm755 "$binary" "$tree/usr/lib/horizon-launcher/horizon-launcher"
 strip --strip-unneeded "$tree/usr/lib/horizon-launcher/horizon-launcher"
 
-# The package manager updates the launcher, so its own updater stays off.
 mkdir -p "$tree/usr/bin"
 cat > "$tree/usr/bin/horizon-launcher" <<'EOF'
 #!/bin/sh
-export HORIZON_LAUNCHER_NO_SELF_UPDATE=1
 export HORIZON_LAUNCHER_DESKTOP_EXEC=/usr/bin/horizon-launcher
-# Horizon's own release, if this user installed it with sandcore-official-launcher.
+# Horizon's own release, if this user installed it with sandcore-official-launcher. It updates
+# itself and checks Horizon's signature, because new versions of the game can need a new launcher.
 official=${XDG_DATA_HOME:-$HOME/.local/share}/sandcore/official-launcher/horizon-launcher
 [ ! -x "$official" ] || exec "$official" "$@"
+# The package manager updates this one, so its own updater stays off.
+export HORIZON_LAUNCHER_NO_SELF_UPDATE=1
 exec /usr/lib/horizon-launcher/horizon-launcher "$@"
 EOF
 chmod 755 "$tree/usr/bin/horizon-launcher"

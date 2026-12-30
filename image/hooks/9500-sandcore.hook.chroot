@@ -16,4 +16,10 @@ if ldd /usr/lib/horizon-launcher/horizon-launcher /usr/bin/sandcore | grep 'not 
     echo "a library is missing" >&2
     exit 1
 fi
+for package in linux-image-amd64 mesa-vulkan-drivers libgl1-mesa-dri firmware-amd-graphics; do
+    dpkg-query -W -f '${Package} ${Version}\n' "$package" | grep bpo13 || {
+        echo "$package is not the newer build from trixie-backports" >&2
+        exit 1
+    }
+done
 /usr/bin/sandcore --version

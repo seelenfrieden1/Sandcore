@@ -1,0 +1,83 @@
+#!/bin/bash
+# Leads a new user from the first login to the first game. Steps that are done are skipped, so it
+# can be run again at any time.
+set -uo pipefail
+state=${XDG_STATE_HOME:-$HOME/.local/state}/sandcore
+
+title() { printf '\n\033[1m%s\033[0m\n' "$*"; }
+# attempt COMMAND...: runs it until it works. Ctrl+C leaves.
+attempt() {
+    until "$@"; do
+        echo
+        read -rp "That did not work (see above). Press Enter to try again, or Ctrl+C to stop. " || exit 1
+    done
+}
+launcher() { horizon-launcher --json "$@" 2>/dev/null; }
+online() { curl --silent --head --max-time 10 --output /dev/null https://github.com; }
+account() { launcher account list | jq -r '(.accounts | map(select(.selected)) + .)[0].name // empty'; }
+
+title "Welcome to Sandcore"
+echo "This prepares Minecraft in five steps. You need a Microsoft account that owns Minecraft: Java"
+echo "Edition, and a phone or another computer for signing in."
+if grep -qw boot=live /proc/cmdline; then
+    echo "You are trying Sandcore from the USB stick: everything here is forgotten when you switch off."
+fi
+
+title "1/5  Internet"
+until online; do
+    echo "There is no internet connection. Plug in a network cable, or choose a Wi-Fi network next."
+    read -rp "Press Enter to open the network settings. " || exit 1
+    nmtui
+    sleep 5
+done
+echo "Connected."
+
+title "2/5  Launcher"
+if [[ $(launcher account list | jq -r .sign_in_configured) != true ]]; then
+    attempt sandcore-official-launcher
+fi
+echo "Ready."
+
+title "3/5  Microsoft account"
+if [[ -z $(account) ]]; then
+    echo "Open the address below on your phone, enter the code, and sign in there."
+    attempt horizon-launcher account sign-in
+fi
+player=$(account)
+[[ -n $player ]] || { echo "error: no account is signed in; run sandcore-setup again" >&2; exit 1; }
+echo "Playing as $player."
+
+title "4/5  Horizon"
+if [[ $(launcher versions --installed | jq '.installed | length') == [1-9]* ]]; then
+    echo "Already installed."
+else
+    attempt horizon-launcher install latest
+fi
+
+title "5/5  Minecraft's files"
+if [[ -e $state/prepared ]]; then
+    echo "Already prepared."
+else
+    attempt horizon-launcher prepare --download
+    mkdir -p "$state"
+    touch "$state/prepared"
+fi
+
+if [[ $(sandcore list --json | jq length) == 0 ]]; then
+    sandcore create main --account "$player" --memory-mb 4096
+fi
+mkdir -p "$state"
+touch "$state/setup-done"
+
+title "Done"
+cat <<'EOF'
+Windows key + 2       shows the games          Windows key + 1   comes back here
+Windows key + Enter   opens a terminal         Windows key + L   opens the launcher
+sandcore start main   starts Minecraft         sandcore stop main   saves and closes it
+EOF
+echo
+read -rp "Start Minecraft now? [Y/n] " answer || exit 0
+if [[ ${answer,,} != n* ]]; then
+    attempt sandcore start main
+    swaymsg --quiet workspace games || true
+fi

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Sway runs this after login: it opens the setup assistant until that has been completed once.
+[ -e "${XDG_STATE_HOME:-$HOME/.local/state}/sandcore/setup-done" ] && exit 0
+exec foot --title=Setup sh -c 'sandcore-setup; exec bash'

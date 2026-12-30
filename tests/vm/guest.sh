@@ -50,6 +50,35 @@ echo "Horizon's: $answer"
 [[ -n $answer && $answer != *HORIZON_MSA_CLIENT_ID* ]] && pass "it has Microsoft sign-in" || fail "no sign-in"
 as_user sandcore-official-launcher --remove && [[ ! -e $official ]] && pass "removed" || fail "not removed"
 
+echo "== setup assistant"
+echo "INFO kernel and drivers: $(dpkg-query -W -f '${Package} ${Version}  ' linux-image-amd64 mesa-vulkan-drivers firmware-amd-graphics)"
+grep -q 'XKBLAYOUT="de"' /etc/default/keyboard && pass "keyboard layout" || fail "keyboard layout"
+pgrep -f sandcore-setup >/dev/null && pass "it opens by itself" || fail "it does not open"
+pkill -f sandcore-setup
+# A stand-in that remembers what was done and fails the first sign-in.
+mkdir -p /run/stub && cat > /run/stub/horizon-launcher <<'EOF'
+#!/bin/bash
+did=/tmp/stub-launcher
+echo "$*" >> $did.log
+case "$*" in
+    "--json account list")
+        [[ -e $did.in ]] && who='{"name":"Alex","uuid":"1","selected":true}'
+        echo "{\"accounts\":[${who:-}],\"sign_in_configured\":true}" ;;
+    "account sign-in") if [[ -e $did.failed ]]; then touch $did.in; else touch $did.failed; exit 1; fi ;;
+    "--json versions --installed") [[ -e $did.version ]] && echo '{"installed":["v1"]}' || echo '{"installed":[]}' ;;
+    "install latest") touch $did.version ;;
+esac
+EOF
+chmod 755 /run/stub/horizon-launcher
+as_user env PATH=/run/stub:/usr/bin:/bin sandcore-setup <<<$'\nn\n' | tail -25
+check "steps" "account sign-in,account sign-in,install latest,prepare --download" \
+    "$(grep -v json /tmp/stub-launcher.log | paste -sd,)"
+[[ -e $home/.local/state/sandcore/setup-done ]] && pass "it finishes" || fail "it does not finish"
+grep -q 'account = "Alex"' "$home/.config/sandcore/instances/main.toml" && pass "first instance" || fail "no first instance"
+as_user env PATH=/run/stub:/usr/bin:/bin sandcore-setup <<<n >/dev/null
+check "steps repeated by a second run" 4 "$(grep -vc json /tmp/stub-launcher.log)"
+rm "$home/.config/sandcore/instances/main.toml"
+
 echo "== instances"
 install -m755 "$here/fake-horizon-launcher" /usr/local/bin/fake-horizon-launcher
 as_user mkdir -p "$home/.config/sandcore"

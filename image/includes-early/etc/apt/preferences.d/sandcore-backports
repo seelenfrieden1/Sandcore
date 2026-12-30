@@ -1,0 +1,5 @@
+# Debian's own newer builds of the kernel, the graphics drivers and the firmware: Debian 13's first
+# versions are older than, for example, the Radeon RX 9060 XT. Everything else stays on Debian 13's.
+Package: src:linux src:linux-signed-amd64 src:mesa src:firmware-nonfree src:nvidia-graphics-drivers src:nvidia-open-gpu-kernel-modules
+Pin: release n=trixie-backports
+Pin-Priority: 500

@@ -29,6 +29,13 @@ if [[ $phase == first ]]; then
     grep -qx LOCAL /etc/adjtime && pass "the clock is kept as Windows expects" || fail "clock: $(cat /etc/adjtime)"
     grep -q 'XKBLAYOUT="de"' /etc/default/keyboard && pass "keyboard layout kept" || fail "keyboard layout"
     apt-get check -qq && pass "packages are consistent" || fail "packages"
+    grep -rhE '^(deb|URIs|Suites)' /etc/apt/sources.list /etc/apt/sources.list.d
+    grep -rqE '^deb cdrom' /etc/apt/sources.list /etc/apt/sources.list.d && fail "updates want the USB stick" ||
+        pass "updates do not need the USB stick"
+    apt-get update -qq && pass "package lists load" || fail "package lists"
+    apt-cache policy linux-image-amd64 | grep -q 'Candidate:.*bpo13' && pass "driver updates arrive" ||
+        fail "no driver updates"
+    locale -a | grep -qi '^de_DE' && pass "German is set up" || fail "German is missing"
     # dualboot.py types the name and password once it reads the next line.
     sleep 5
     echo "READY-FOR-LOGIN"
@@ -37,6 +44,8 @@ if [[ $phase == first ]]; then
         sleep 1
     done
     [[ -S /run/user/1000/wayland-1 ]] && pass "login starts Sway" || fail "login did not start Sway"
+    sleep 5
+    pgrep -f sandcore-setup >/dev/null && pass "the setup assistant opens" || fail "no setup assistant"
     windows=$(grep -o "Windows Boot Manager[^']*" /boot/grub/grub.cfg | head -1)
     [[ -n $windows ]] && pass "boot menu offers: $windows" || fail "Windows is not in the boot menu"
     grub-reboot "$windows" && pass "Windows chosen for the next start" || fail "grub-reboot"

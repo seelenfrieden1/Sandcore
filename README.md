@@ -5,9 +5,10 @@ A small Debian 13 (trixie, x86_64) system for running many
 Java Edition rewritten in Rust. Every instance runs in its own systemd unit with hard memory and
 CPU limits.
 
-> **State:** `sandcore` passes clippy and its unit tests, and compiles for Linux. The launcher
-> build, the packages, the ISO, the QEMU test and every measurement have **not been run yet**:
-> they need a Debian 13 host. See [Not verified](#not-verified).
+> **State:** every push builds the ISO and tests it in QEMU, live, installed next to another system and
+> with Secure Boot. Real games and real graphics cards are not covered: see [Not verified](#not-verified).
+
+**Installing it on a PC with Windows:** [INSTALL.md](INSTALL.md).
 
 ## Build
 
@@ -23,7 +24,8 @@ makes both `.deb` files and builds `out/sandcore-amd64.iso` (UEFI and BIOS, with
 installer in the boot menu).
 
 `versions.env` pins what does not come from apt: the launcher's commit, Rust and Flathub's
-repository file, the last two by SHA-256. apt packages are the current ones of Debian 13.
+repository file, the last two by SHA-256. apt packages are the current ones of Debian 13;
+the kernel, Mesa and the firmware come from its `trixie-backports`, for graphics cards newer than Debian 13.
 
 **Use your fork:** set `LAUNCHER_REPO`, `LAUNCHER_COMMIT` and `LAUNCHER_VERSION` in
 `versions.env`. The build expects upstream's layout: `launcher/Cargo.toml`, a program called
@@ -35,8 +37,8 @@ Without an ID of yours that Mojang has approved, nobody can sign in with the lau
 **Horizon's own launcher:** `sandcore-official-launcher` downloads Horizon's unmodified release
 from Horizon's page, checks it against the SHA-256 in `versions.env` and installs it for the
 current user; `horizon-launcher` and `sandcore` then use it. It has Horizon's sign-in. The ISO
-does not contain it, `--remove` undoes it, and the live system forgets it on shutdown. It stays at the pinned
-version, because its updater is off. Ask the Horizon project before you publish a system that relies on it.
+does not contain it, `--remove` undoes it, and the live system forgets it on shutdown. The pin is for
+the first download; afterwards it updates itself and checks Horizon's signature. Ask the Horizon project before you publish a system that relies on it.
 
 **On GitHub:** `.github/workflows/build.yml` runs the same `build.sh` in a Debian 13 container on
 every push, tests the ISO in QEMU and keeps it as an artifact. The repository variable
@@ -55,6 +57,9 @@ every push, tests the ISO in QEMU and keeps it as an artifact. The repository va
 | Super+G | tile the games again |
 | Super+F | one window in full screen |
 | Super+Shift+Q, Super+Shift+E | close window, log out |
+
+After the first login the assistant `sandcore-setup` does the first five of these steps and creates the
+instance `main`. By hand:
 
 ```sh
 nmtui                                   # Wi-Fi
@@ -180,7 +185,7 @@ used 156 to 159 MiB.
 
 ## Not verified
 
-- Installing to a disk, and Secure Boot.
+- Installing next to a real Windows: the test uses partitions like Windows' and a stand-in for its boot program.
 - Any real hardware: graphics, sound, Wi-Fi.
 - Real clients and servers: sign-in, several accounts at once, rendering, the grid with game windows.
 - RAM, VRAM, CPU and GPU figures for 1, 4 and 8 clients, the machine's limit, and any effect of

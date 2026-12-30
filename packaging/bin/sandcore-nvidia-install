@@ -4,7 +4,7 @@ set -euo pipefail
 if [[ ${1:-} != --yes ]]; then
     cat <<'EOF'
 This installs NVIDIA's proprietary driver, with the compiler and kernel headers it needs, in
-place of Mesa's. Debian 13 ships version 550, which is older than the GeForce RTX 50 series.
+place of Mesa's. Debian ships version 550, which is older than the GeForce RTX 50 series.
 Run it on an installed system, not from the live image:
 
     sudo sandcore-nvidia-install --yes [--open]
@@ -31,13 +31,18 @@ if [[ -z $(apt-cache policy nvidia-driver) ]]; then
     cat > /etc/apt/sources.list.d/sandcore-nvidia.sources <<'EOF'
 Types: deb
 URIs: http://deb.debian.org/debian
-Suites: trixie trixie-updates
+Suites: trixie trixie-updates trixie-backports
 Components: contrib non-free
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 EOF
 fi
 apt-get update
 apt-get install -y --no-install-recommends linux-headers-amd64 "$module" nvidia-driver nvidia-smi mokutil
+if ! dkms status | grep -q "nvidia.*$(uname -r).*installed"; then
+    echo "error: the driver could not be built for this kernel. Before you restart, undo it with:" >&2
+    echo "    sudo apt-get purge '*nvidia*' && sudo apt-get autoremove" >&2
+    exit 1
+fi
 echo 'options nvidia-drm modeset=1' > /etc/modprobe.d/sandcore-nvidia.conf
 update-initramfs -u
 echo "Done. Restart to use the new driver."
