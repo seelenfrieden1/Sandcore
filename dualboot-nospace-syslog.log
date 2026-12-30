@@ -1,0 +1,1097 @@
+<30>Dec 30 17:32:07 dhclient[5301]: bound to 10.0.2.15 -- renewal in 35041 seconds.
+<15>Dec 30 17:32:07 debconf: --> PROGRESS STEP 1
+<15>Dec 30 17:32:07 debconf: <-- 0 OK
+<15>Dec 30 17:32:07 debconf: --> CAPB backup
+<15>Dec 30 17:32:07 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 17:32:07 debconf: --> PROGRESS SET 25
+<15>Dec 30 17:32:07 debconf: <-- 0 OK
+<15>Dec 30 17:32:07 debconf: --> PROGRESS INFO netcfg/dhcp_success_note
+<15>Dec 30 17:32:07 debconf: <-- 0 OK
+<15>Dec 30 17:32:09 debconf: --> PROGRESS STOP
+<15>Dec 30 17:32:09 debconf: <-- 0 OK
+<15>Dec 30 17:32:09 debconf: --> CAPB backup
+<15>Dec 30 17:32:09 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Reading domain name returned via DHCP
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Reading nameservers from /etc/resolv.conf
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Read nameserver 10.0.2.3
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: State is now 1
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: State is now 2
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: State is now 5
+<15>Dec 30 17:32:09 debconf: --> GET netcfg/hostname
+<15>Dec 30 17:32:09 debconf: <-- 0
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Using DNS to try and obtain default hostname
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Getting default hostname from rDNS lookup of autoconfigured address 10.0.2.15
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: getnameinfo() returned -2 (Name or service not known)
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Getting default hostname from rDNS lookup of autoconfigured address fec0::5054:ff:fe12:3456
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: getnameinfo() returned -2 (Name or service not known)
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Getting default hostname from rDNS lookup of autoconfigured address fe80::5054:ff:fe12:3456
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: getnameinfo() returned -2 (Name or service not known)
+<15>Dec 30 17:32:09 debconf: --> INPUT high netcfg/get_hostname
+<15>Dec 30 17:32:09 debconf: <-- 30 question skipped
+<15>Dec 30 17:32:09 debconf: --> GO
+<15>Dec 30 17:32:09 debconf: <-- 0 ok
+<15>Dec 30 17:32:09 debconf: --> GET netcfg/get_hostname
+<15>Dec 30 17:32:09 debconf: <-- 0 sandcore
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: State is now 6
+<15>Dec 30 17:32:09 debconf: --> INPUT high netcfg/get_domain
+<15>Dec 30 17:32:09 debconf: <-- 30 question skipped
+<15>Dec 30 17:32:09 debconf: --> GO
+<15>Dec 30 17:32:09 debconf: <-- 0 ok
+<15>Dec 30 17:32:09 debconf: --> GET netcfg/get_domain
+<15>Dec 30 17:32:09 debconf: <-- 0
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Network config complete
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: No interface given; clearing /etc/network/interfaces
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Writing informative header
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Success!
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Writing loopback interface
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Success!
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Writing DHCP stanza for enp0s2
+<14>Dec 30 17:32:09 netcfg[5260]: INFO: Detected enp0s2 as a hotpluggable device
+<15>Dec 30 17:32:09 netcfg[5260]: DEBUG: Success!
+<14>Dec 30 17:32:10 netcfg[5260]: INFO: Detected enp0s2 as a hotpluggable device
+<15>Dec 30 17:32:10 netcfg[5260]: DEBUG: Writing DHCP stanza for enp0s2
+<15>Dec 30 17:32:10 debconf: --> GET debconf/priority
+<15>Dec 30 17:32:10 debconf: <-- 0 critical
+<15>Dec 30 17:32:10 debconf: --> X_SAVE
+<15>Dec 30 17:32:10 debconf: <-- 0 OK
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/localechooser/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Sprache wählen/Choose language
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/brltty-udeb/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Zugriff auf den Installer mittels Braille-Zeile
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/console-setup-udeb/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Tastatur konfigurieren
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/cdrom-detect/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Installationsmedium erkennen und einbinden
+<15>Dec 30 17:32:10 debconf: --> GET preseed/file
+<15>Dec 30 17:32:10 debconf: <-- 0 file:///cdrom/install/sandcore-dualboot.cfg
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/file-preseed/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Debconf-Vorkonfigurationsdatei laden
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/load-cdrom/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Installer-Komponenten vom Installationsmedium laden
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/ethdetect/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Netzwerk-Hardware erkennen
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/netcfg/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Netzwerk einrichten
+<15>Dec 30 17:32:10 debconf: --> GET preseed/url
+<15>Dec 30 17:32:10 debconf: <-- 0
+<15>Dec 30 17:32:10 debconf: --> GET rescue/enable
+<15>Dec 30 17:32:10 debconf: <-- 0 false
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/user-setup-udeb/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Benutzer und Passwörter einrichten
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/clock-setup/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Uhr einstellen
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/disk-detect/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Festplatten erkennen
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/partman-base/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Festplatten partitionieren
+<15>Dec 30 17:32:10 debconf: --> GET live-installer/enable
+<15>Dec 30 17:32:10 debconf: <-- 0 true
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/live-installer/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Das System installieren
+<15>Dec 30 17:32:10 debconf: --> GET live-installer/enable
+<15>Dec 30 17:32:10 debconf: <-- 0 true
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/apt-setup-udeb/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Paketmanager konfigurieren
+<15>Dec 30 17:32:10 debconf: --> GET live-installer/enable
+<15>Dec 30 17:32:10 debconf: <-- 0 true
+<15>Dec 30 17:32:10 debconf: --> GET depthcharge-tools-installer/board
+<15>Dec 30 17:32:10 debconf: <-- 0
+<13>Dec 30 17:32:10 depthcharge-tools-installer: Not installing to non-ChromeOS board.
+<15>Dec 30 17:32:10 debconf: --> GET grub-installer/skip
+<15>Dec 30 17:32:10 debconf: <-- 0 false
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/grub-installer/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Den GRUB-Bootloader installieren
+<15>Dec 30 17:32:10 debconf: --> GET systemd-boot-installer/skip
+<15>Dec 30 17:32:10 debconf: <-- 0 false
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/systemd-boot-installer/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Installieren des systemd-boot Bootloaders
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/nobootloader/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Ohne Bootloader fortfahren
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/finish-install/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Installation abschließen
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/cdebconf-priority/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Debconf-Priorität ändern
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/cdrom-checker/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Integrität des Installationsmediums prüfen
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/save-logs/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Installationsprotokolle speichern
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/di-utils-shell/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Eine Shell ausführen
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/eject-udeb/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Eine CD auswerfen
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/di-utils-reboot/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Installation abbrechen
+<15>Dec 30 17:32:10 debconf: --> GET preseed/url
+<15>Dec 30 17:32:10 debconf: <-- 0
+<15>Dec 30 17:32:10 debconf: --> GET rescue/enable
+<15>Dec 30 17:32:10 debconf: <-- 0 false
+<15>Dec 30 17:32:10 debconf: --> SETTITLE debian-installer/main-menu-title
+<15>Dec 30 17:32:10 debconf: <-- 0 OK
+<15>Dec 30 17:32:10 debconf: --> CAPB
+<15>Dec 30 17:32:10 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 17:32:10 debconf: --> SUBST debian-installer/main-menu MENU Sprache wählen/Choose language, Zugriff auf den Installer mittels Braille-Zeile, Tastatur konfigurieren, Installationsmedium erkennen und einbinden, Debconf-Vorkonfigurationsdatei laden, Installer-Komponenten vom Installationsmedium laden, Netzwerk-Hardware erkennen, Netzwerk einrichten, Benutzer und Passwörter einrichten, Uhr einstellen, Festplatten erkennen, Festplatten partitionieren, Das System installieren, Paketmanager konfigurieren, Den GRUB-Bootloader installieren, Installieren des systemd-boot Bootloaders, Ohne Bootloader fortfahren, Installation abschließen, Debconf-Priorität ändern, Integrität des Installationsmediums prüfen, Installationsprotokolle speichern, Eine Shell ausführen, Eine CD auswerfen, Installation abbrechen
+<15>Dec 30 17:32:10 debconf: Adding [MENU] -> [Sprache wählen/Choose language, Zugriff auf den Installer mittels Braille-Zeile, Tastatur konfigurieren, Installationsmedium erkennen und einbinden, Debconf-Vorkonfigurationsdatei laden, Installer-Komponenten vom Installationsmedium laden, Netzwerk-Hardware erkennen, Netzwerk einrichten, Benutzer und Passwörter einrichten, Uhr einstellen, Festplatten erkennen, Festplatten partitionieren, Das System installieren, Paketmanager konfigurieren, Den GRUB-Bootloader installieren, Installieren des systemd-boot Bootloaders, Ohne Bootloader fortfahren, Installation abschließen, Debconf-Priorität ändern, Integrität des Installationsmediums prüfen, Installationsprotokolle speichern, Eine Shell ausführen, Eine CD auswerfen, Installation abbrechen]
+<15>Dec 30 17:32:10 debconf: <-- 0
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/user-setup-udeb/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Benutzer und Passwörter einrichten
+<15>Dec 30 17:32:10 debconf: --> SET debian-installer/main-menu Benutzer und Passwörter einrichten
+<15>Dec 30 17:32:10 debconf: <-- 0 value set
+<15>Dec 30 17:32:10 debconf: --> INPUT medium debian-installer/main-menu
+<15>Dec 30 17:32:10 debconf: <-- 30 question skipped
+<15>Dec 30 17:32:10 debconf: --> GO
+<15>Dec 30 17:32:10 debconf: <-- 0 ok
+<15>Dec 30 17:32:10 debconf: --> GET debian-installer/main-menu
+<15>Dec 30 17:32:10 debconf: <-- 0 Benutzer und Passwörter einrichten
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/localechooser/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Sprache wählen/Choose language
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/brltty-udeb/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Zugriff auf den Installer mittels Braille-Zeile
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/console-setup-udeb/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Tastatur konfigurieren
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/cdrom-detect/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Installationsmedium erkennen und einbinden
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/file-preseed/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Debconf-Vorkonfigurationsdatei laden
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/load-cdrom/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Installer-Komponenten vom Installationsmedium laden
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/ethdetect/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Netzwerk-Hardware erkennen
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/netcfg/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Netzwerk einrichten
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/network-preseed/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Debconf-Vorkonfigurationsdatei herunterladen
+<15>Dec 30 17:32:10 debconf: --> METAGET debian-installer/user-setup-udeb/title Description
+<15>Dec 30 17:32:10 debconf: <-- 0 Benutzer und Passwörter einrichten
+<14>Dec 30 17:32:10 main-menu[887]: INFO: Menu item 'user-setup-udeb' selected
+<15>Dec 30 17:32:10 debconf: --> SETTITLE debian-installer/user-setup-udeb/title
+<15>Dec 30 17:32:10 debconf: <-- 0 OK
+<15>Dec 30 17:32:10 debconf: --> CAPB backup
+<15>Dec 30 17:32:10 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 17:32:10 debconf: --> INPUT medium passwd/root-login
+<15>Dec 30 17:32:10 debconf: <-- 30 question skipped
+<15>Dec 30 17:32:10 debconf: --> GO
+<15>Dec 30 17:32:10 debconf: <-- 0 ok
+<15>Dec 30 17:32:10 debconf: --> GET passwd/root-login
+<15>Dec 30 17:32:10 debconf: <-- 0 false
+<15>Dec 30 17:32:10 debconf: --> SET passwd/root-password
+<15>Dec 30 17:32:10 debconf: <-- 0 value set
+<15>Dec 30 17:32:10 debconf: --> SET passwd/root-password-crypted !
+<15>Dec 30 17:32:10 debconf: <-- 0 value set
+<15>Dec 30 17:32:10 debconf: --> GO
+<15>Dec 30 17:32:10 debconf: <-- 0 ok
+<15>Dec 30 17:32:10 debconf: --> GET passwd/root-login
+<15>Dec 30 17:32:10 debconf: <-- 0 false
+<15>Dec 30 17:32:10 debconf: --> SET passwd/root-password-again
+<15>Dec 30 17:32:10 debconf: <-- 0 value set
+<15>Dec 30 17:32:10 debconf: --> GO
+<15>Dec 30 17:32:10 debconf: <-- 0 ok
+<15>Dec 30 17:32:10 debconf: --> GET passwd/root-login
+<15>Dec 30 17:32:10 debconf: <-- 0 false
+<15>Dec 30 17:32:10 debconf: --> SET passwd/make-user true
+<15>Dec 30 17:32:10 debconf: <-- 0 value set
+<15>Dec 30 17:32:10 debconf: --> GO
+<15>Dec 30 17:32:10 debconf: <-- 0 ok
+<15>Dec 30 17:32:10 debconf: --> GET passwd/make-user
+<15>Dec 30 17:32:10 debconf: <-- 0 true
+<15>Dec 30 17:32:10 debconf: --> INPUT critical passwd/user-fullname
+<15>Dec 30 17:32:10 debconf: <-- 30 question skipped
+<15>Dec 30 17:32:10 debconf: --> GET passwd/user-fullname
+<15>Dec 30 17:32:10 debconf: <-- 0 Test
+<15>Dec 30 17:32:10 debconf: --> GO
+<15>Dec 30 17:32:10 debconf: <-- 0 ok
+<15>Dec 30 17:32:10 debconf: --> GET passwd/make-user
+<15>Dec 30 17:32:10 debconf: <-- 0 true
+<15>Dec 30 17:32:10 debconf: --> GET passwd/username
+<15>Dec 30 17:32:10 debconf: <-- 0 test
+<15>Dec 30 17:32:10 debconf: --> INPUT critical passwd/username
+<15>Dec 30 17:32:10 debconf: <-- 30 question skipped
+<15>Dec 30 17:32:10 debconf: --> GO
+<15>Dec 30 17:32:10 debconf: <-- 0 ok
+<15>Dec 30 17:32:10 debconf: --> GET passwd/make-user
+<15>Dec 30 17:32:10 debconf: <-- 0 true
+<15>Dec 30 17:32:10 debconf: --> GET passwd/username
+<15>Dec 30 17:32:10 debconf: <-- 0 test
+<15>Dec 30 17:32:10 debconf: --> GET passwd/user-password-crypted
+<15>Dec 30 17:32:10 debconf: <-- 0
+<15>Dec 30 17:32:10 debconf: --> INPUT critical passwd/user-password
+<15>Dec 30 17:32:10 debconf: <-- 30 question skipped
+<15>Dec 30 17:32:10 debconf: --> INPUT critical passwd/user-password-again
+<15>Dec 30 17:32:10 debconf: <-- 30 question skipped
+<15>Dec 30 17:32:10 debconf: --> GO
+<15>Dec 30 17:32:10 debconf: <-- 0 ok
+<15>Dec 30 17:32:10 debconf: --> GET passwd/make-user
+<15>Dec 30 17:32:10 debconf: <-- 0 true
+<15>Dec 30 17:32:10 debconf: --> GET passwd/user-password-crypted
+<15>Dec 30 17:32:10 debconf: <-- 0
+<15>Dec 30 17:32:10 debconf: --> GET passwd/user-password
+<15>Dec 30 17:32:10 debconf: <-- 0 test
+<15>Dec 30 17:32:10 debconf: --> GET passwd/user-password-again
+<15>Dec 30 17:32:10 debconf: <-- 0 test
+<15>Dec 30 17:32:10 debconf: --> GO
+<15>Dec 30 17:32:10 debconf: <-- 0 ok
+<15>Dec 30 17:32:10 debconf: --> GET debconf/priority
+<15>Dec 30 17:32:10 debconf: <-- 0 critical
+<15>Dec 30 17:32:10 debconf: --> X_SAVE
+<15>Dec 30 17:32:11 debconf: <-- 0 OK
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/localechooser/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Sprache wählen/Choose language
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/brltty-udeb/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Zugriff auf den Installer mittels Braille-Zeile
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/console-setup-udeb/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Tastatur konfigurieren
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/cdrom-detect/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Installationsmedium erkennen und einbinden
+<15>Dec 30 17:32:11 debconf: --> GET preseed/file
+<15>Dec 30 17:32:11 debconf: <-- 0 file:///cdrom/install/sandcore-dualboot.cfg
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/file-preseed/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Debconf-Vorkonfigurationsdatei laden
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/load-cdrom/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Installer-Komponenten vom Installationsmedium laden
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/ethdetect/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Netzwerk-Hardware erkennen
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/netcfg/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Netzwerk einrichten
+<15>Dec 30 17:32:11 debconf: --> GET preseed/url
+<15>Dec 30 17:32:11 debconf: <-- 0
+<15>Dec 30 17:32:11 debconf: --> GET rescue/enable
+<15>Dec 30 17:32:11 debconf: <-- 0 false
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/user-setup-udeb/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Benutzer und Passwörter einrichten
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/clock-setup/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Uhr einstellen
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/disk-detect/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Festplatten erkennen
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/partman-base/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Festplatten partitionieren
+<15>Dec 30 17:32:11 debconf: --> GET live-installer/enable
+<15>Dec 30 17:32:11 debconf: <-- 0 true
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/live-installer/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Das System installieren
+<15>Dec 30 17:32:11 debconf: --> GET live-installer/enable
+<15>Dec 30 17:32:11 debconf: <-- 0 true
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/apt-setup-udeb/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Paketmanager konfigurieren
+<15>Dec 30 17:32:11 debconf: --> GET live-installer/enable
+<15>Dec 30 17:32:11 debconf: <-- 0 true
+<15>Dec 30 17:32:11 debconf: --> GET depthcharge-tools-installer/board
+<15>Dec 30 17:32:11 debconf: <-- 0
+<13>Dec 30 17:32:11 depthcharge-tools-installer: Not installing to non-ChromeOS board.
+<15>Dec 30 17:32:11 debconf: --> GET grub-installer/skip
+<15>Dec 30 17:32:11 debconf: <-- 0 false
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/grub-installer/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Den GRUB-Bootloader installieren
+<15>Dec 30 17:32:11 debconf: --> GET systemd-boot-installer/skip
+<15>Dec 30 17:32:11 debconf: <-- 0 false
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/systemd-boot-installer/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Installieren des systemd-boot Bootloaders
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/nobootloader/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Ohne Bootloader fortfahren
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/finish-install/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Installation abschließen
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/cdebconf-priority/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Debconf-Priorität ändern
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/cdrom-checker/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Integrität des Installationsmediums prüfen
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/save-logs/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Installationsprotokolle speichern
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/di-utils-shell/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Eine Shell ausführen
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/eject-udeb/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Eine CD auswerfen
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/di-utils-reboot/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Installation abbrechen
+<15>Dec 30 17:32:11 debconf: --> GET preseed/url
+<15>Dec 30 17:32:11 debconf: <-- 0
+<15>Dec 30 17:32:11 debconf: --> SETTITLE debian-installer/main-menu-title
+<15>Dec 30 17:32:11 debconf: <-- 0 OK
+<15>Dec 30 17:32:11 debconf: --> CAPB
+<15>Dec 30 17:32:11 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 17:32:11 debconf: --> SUBST debian-installer/main-menu MENU Sprache wählen/Choose language, Zugriff auf den Installer mittels Braille-Zeile, Tastatur konfigurieren, Installationsmedium erkennen und einbinden, Debconf-Vorkonfigurationsdatei laden, Installer-Komponenten vom Installationsmedium laden, Netzwerk-Hardware erkennen, Netzwerk einrichten, Benutzer und Passwörter einrichten, Uhr einstellen, Festplatten erkennen, Festplatten partitionieren, Das System installieren, Paketmanager konfigurieren, Den GRUB-Bootloader installieren, Installieren des systemd-boot Bootloaders, Ohne Bootloader fortfahren, Installation abschließen, Debconf-Priorität ändern, Integrität des Installationsmediums prüfen, Installationsprotokolle speichern, Eine Shell ausführen, Eine CD auswerfen, Installation abbrechen
+<15>Dec 30 17:32:11 debconf: Adding [MENU] -> [Sprache wählen/Choose language, Zugriff auf den Installer mittels Braille-Zeile, Tastatur konfigurieren, Installationsmedium erkennen und einbinden, Debconf-Vorkonfigurationsdatei laden, Installer-Komponenten vom Installationsmedium laden, Netzwerk-Hardware erkennen, Netzwerk einrichten, Benutzer und Passwörter einrichten, Uhr einstellen, Festplatten erkennen, Festplatten partitionieren, Das System installieren, Paketmanager konfigurieren, Den GRUB-Bootloader installieren, Installieren des systemd-boot Bootloaders, Ohne Bootloader fortfahren, Installation abschließen, Debconf-Priorität ändern, Integrität des Installationsmediums prüfen, Installationsprotokolle speichern, Eine Shell ausführen, Eine CD auswerfen, Installation abbrechen]
+<15>Dec 30 17:32:11 debconf: <-- 0
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/clock-setup/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Uhr einstellen
+<15>Dec 30 17:32:11 debconf: --> SET debian-installer/main-menu Uhr einstellen
+<15>Dec 30 17:32:11 debconf: <-- 0 value set
+<15>Dec 30 17:32:11 debconf: --> INPUT medium debian-installer/main-menu
+<15>Dec 30 17:32:11 debconf: <-- 30 question skipped
+<15>Dec 30 17:32:11 debconf: --> GO
+<15>Dec 30 17:32:11 debconf: <-- 0 ok
+<15>Dec 30 17:32:11 debconf: --> GET debian-installer/main-menu
+<15>Dec 30 17:32:11 debconf: <-- 0 Uhr einstellen
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/localechooser/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Sprache wählen/Choose language
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/brltty-udeb/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Zugriff auf den Installer mittels Braille-Zeile
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/console-setup-udeb/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Tastatur konfigurieren
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/cdrom-detect/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Installationsmedium erkennen und einbinden
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/file-preseed/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Debconf-Vorkonfigurationsdatei laden
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/load-cdrom/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Installer-Komponenten vom Installationsmedium laden
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/ethdetect/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Netzwerk-Hardware erkennen
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/netcfg/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Netzwerk einrichten
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/network-preseed/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Debconf-Vorkonfigurationsdatei herunterladen
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/user-setup-udeb/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Benutzer und Passwörter einrichten
+<15>Dec 30 17:32:11 debconf: --> METAGET debian-installer/clock-setup/title Description
+<15>Dec 30 17:32:11 debconf: <-- 0 Uhr einstellen
+<14>Dec 30 17:32:11 main-menu[887]: INFO: Menu item 'clock-setup' selected
+<15>Dec 30 17:32:11 debconf: --> SETTITLE debian-installer/clock-setup/title
+<15>Dec 30 17:32:11 debconf: <-- 0 OK
+<15>Dec 30 17:32:11 debconf: --> INPUT medium clock-setup/ntp
+<15>Dec 30 17:32:11 debconf: <-- 30 question skipped
+<15>Dec 30 17:32:11 debconf: --> GO
+<15>Dec 30 17:32:11 debconf: <-- 0 ok
+<15>Dec 30 17:32:11 debconf: --> GET clock-setup/ntp
+<15>Dec 30 17:32:11 debconf: <-- 0 true
+<15>Dec 30 17:32:11 debconf: --> GET netcfg/dhcp_ntp_servers
+<15>Dec 30 17:32:11 debconf: <-- 0
+<15>Dec 30 17:32:11 debconf: --> INPUT low clock-setup/ntp-server
+<15>Dec 30 17:32:11 debconf: <-- 30 question skipped
+<15>Dec 30 17:32:11 debconf: --> GO
+<15>Dec 30 17:32:11 debconf: <-- 0 ok
+<15>Dec 30 17:32:11 debconf: --> GET clock-setup/ntp-server
+<15>Dec 30 17:32:11 debconf: <-- 0 0.debian.pool.ntp.org
+<15>Dec 30 17:32:11 debconf: --> CAPB progresscancel
+<15>Dec 30 17:32:11 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 17:32:11 debconf: --> PROGRESS START 0 30 clock-setup/progress/title
+<15>Dec 30 17:32:11 debconf: <-- 0 OK
+<15>Dec 30 17:32:11 debconf: --> PROGRESS INFO clock-setup/progress/ntp
+<15>Dec 30 17:32:11 debconf: <-- 0 OK
+<13>Dec 30 17:32:11 clock-setup: rdate called using NTP server 0.debian.pool.ntp.org.
+<15>Dec 30 17:32:11 debconf: --> PROGRESS set 0
+<15>Dec 30 17:32:11 debconf: <-- 0 OK
+<15>Dec 30 16:32:12 debconf: --> PROGRESS set 1
+<15>Dec 30 16:32:12 debconf: <-- 0 OK
+<13>Dec 30 16:32:12 clock-setup: Wed Dec 30 16:32:12 UTC 2026
+<15>Dec 30 16:32:12 debconf: --> PROGRESS set 1
+<15>Dec 30 16:32:12 debconf: <-- 0 OK
+<13>Dec 30 16:32:12 clock-setup: rdate: adjust local clock by -3599.034814 seconds
+<15>Dec 30 16:32:12 debconf: --> PROGRESS set 30
+<15>Dec 30 16:32:12 debconf: <-- 0 OK
+<15>Dec 30 16:32:12 debconf: --> SET clock-setup/system-time-changed true
+<15>Dec 30 16:32:12 debconf: <-- 0 value set
+<15>Dec 30 16:32:12 debconf: --> PROGRESS stop
+<15>Dec 30 16:32:12 debconf: <-- 0 OK
+<15>Dec 30 16:32:12 debconf: --> CAPB
+<15>Dec 30 16:32:12 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 16:32:12 debconf: --> CAPB backup
+<15>Dec 30 16:32:12 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 16:32:12 debconf: --> FGET time/zone seen
+<15>Dec 30 16:32:12 debconf: <-- 0 true
+<15>Dec 30 16:32:12 debconf: --> GET debconf/priority
+<15>Dec 30 16:32:12 debconf: <-- 0 critical
+<15>Dec 30 16:32:12 debconf: --> X_SAVE
+<15>Dec 30 16:32:12 debconf: <-- 0 OK
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/localechooser/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Sprache wählen/Choose language
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/brltty-udeb/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Zugriff auf den Installer mittels Braille-Zeile
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/console-setup-udeb/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Tastatur konfigurieren
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/cdrom-detect/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Installationsmedium erkennen und einbinden
+<15>Dec 30 16:32:12 debconf: --> GET preseed/file
+<15>Dec 30 16:32:12 debconf: <-- 0 file:///cdrom/install/sandcore-dualboot.cfg
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/file-preseed/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Debconf-Vorkonfigurationsdatei laden
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/load-cdrom/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Installer-Komponenten vom Installationsmedium laden
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/ethdetect/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Netzwerk-Hardware erkennen
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/netcfg/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Netzwerk einrichten
+<15>Dec 30 16:32:12 debconf: --> GET preseed/url
+<15>Dec 30 16:32:12 debconf: <-- 0
+<15>Dec 30 16:32:12 debconf: --> GET rescue/enable
+<15>Dec 30 16:32:12 debconf: <-- 0 false
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/user-setup-udeb/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Benutzer und Passwörter einrichten
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/clock-setup/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Uhr einstellen
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/disk-detect/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Festplatten erkennen
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/partman-base/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Festplatten partitionieren
+<15>Dec 30 16:32:12 debconf: --> GET live-installer/enable
+<15>Dec 30 16:32:12 debconf: <-- 0 true
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/live-installer/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Das System installieren
+<15>Dec 30 16:32:12 debconf: --> GET live-installer/enable
+<15>Dec 30 16:32:12 debconf: <-- 0 true
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/apt-setup-udeb/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Paketmanager konfigurieren
+<15>Dec 30 16:32:12 debconf: --> GET live-installer/enable
+<15>Dec 30 16:32:12 debconf: <-- 0 true
+<15>Dec 30 16:32:12 debconf: --> GET depthcharge-tools-installer/board
+<15>Dec 30 16:32:12 debconf: <-- 0
+<13>Dec 30 16:32:12 depthcharge-tools-installer: Not installing to non-ChromeOS board.
+<15>Dec 30 16:32:12 debconf: --> GET grub-installer/skip
+<15>Dec 30 16:32:12 debconf: <-- 0 false
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/grub-installer/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Den GRUB-Bootloader installieren
+<15>Dec 30 16:32:12 debconf: --> GET systemd-boot-installer/skip
+<15>Dec 30 16:32:12 debconf: <-- 0 false
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/systemd-boot-installer/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Installieren des systemd-boot Bootloaders
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/nobootloader/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Ohne Bootloader fortfahren
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/finish-install/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Installation abschließen
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/cdebconf-priority/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Debconf-Priorität ändern
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/cdrom-checker/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Integrität des Installationsmediums prüfen
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/save-logs/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Installationsprotokolle speichern
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/di-utils-shell/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Eine Shell ausführen
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/eject-udeb/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Eine CD auswerfen
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/di-utils-reboot/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Installation abbrechen
+<15>Dec 30 16:32:12 debconf: --> GET preseed/url
+<15>Dec 30 16:32:12 debconf: <-- 0
+<15>Dec 30 16:32:12 debconf: --> SETTITLE debian-installer/main-menu-title
+<15>Dec 30 16:32:12 debconf: <-- 0 OK
+<15>Dec 30 16:32:12 debconf: --> CAPB
+<15>Dec 30 16:32:12 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 16:32:12 debconf: --> SUBST debian-installer/main-menu MENU Sprache wählen/Choose language, Zugriff auf den Installer mittels Braille-Zeile, Tastatur konfigurieren, Installationsmedium erkennen und einbinden, Debconf-Vorkonfigurationsdatei laden, Installer-Komponenten vom Installationsmedium laden, Netzwerk-Hardware erkennen, Netzwerk einrichten, Benutzer und Passwörter einrichten, Uhr einstellen, Festplatten erkennen, Festplatten partitionieren, Das System installieren, Paketmanager konfigurieren, Den GRUB-Bootloader installieren, Installieren des systemd-boot Bootloaders, Ohne Bootloader fortfahren, Installation abschließen, Debconf-Priorität ändern, Integrität des Installationsmediums prüfen, Installationsprotokolle speichern, Eine Shell ausführen, Eine CD auswerfen, Installation abbrechen
+<15>Dec 30 16:32:12 debconf: Adding [MENU] -> [Sprache wählen/Choose language, Zugriff auf den Installer mittels Braille-Zeile, Tastatur konfigurieren, Installationsmedium erkennen und einbinden, Debconf-Vorkonfigurationsdatei laden, Installer-Komponenten vom Installationsmedium laden, Netzwerk-Hardware erkennen, Netzwerk einrichten, Benutzer und Passwörter einrichten, Uhr einstellen, Festplatten erkennen, Festplatten partitionieren, Das System installieren, Paketmanager konfigurieren, Den GRUB-Bootloader installieren, Installieren des systemd-boot Bootloaders, Ohne Bootloader fortfahren, Installation abschließen, Debconf-Priorität ändern, Integrität des Installationsmediums prüfen, Installationsprotokolle speichern, Eine Shell ausführen, Eine CD auswerfen, Installation abbrechen]
+<15>Dec 30 16:32:12 debconf: <-- 0
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/disk-detect/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Festplatten erkennen
+<15>Dec 30 16:32:12 debconf: --> SET debian-installer/main-menu Festplatten erkennen
+<15>Dec 30 16:32:12 debconf: <-- 0 value set
+<15>Dec 30 16:32:12 debconf: --> INPUT medium debian-installer/main-menu
+<15>Dec 30 16:32:12 debconf: <-- 30 question skipped
+<15>Dec 30 16:32:12 debconf: --> GO
+<15>Dec 30 16:32:12 debconf: <-- 0 ok
+<15>Dec 30 16:32:12 debconf: --> GET debian-installer/main-menu
+<15>Dec 30 16:32:12 debconf: <-- 0 Festplatten erkennen
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/localechooser/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Sprache wählen/Choose language
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/brltty-udeb/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Zugriff auf den Installer mittels Braille-Zeile
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/console-setup-udeb/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Tastatur konfigurieren
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/cdrom-detect/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Installationsmedium erkennen und einbinden
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/file-preseed/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Debconf-Vorkonfigurationsdatei laden
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/load-cdrom/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Installer-Komponenten vom Installationsmedium laden
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/ethdetect/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Netzwerk-Hardware erkennen
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/netcfg/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Netzwerk einrichten
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/network-preseed/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Debconf-Vorkonfigurationsdatei herunterladen
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/user-setup-udeb/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Benutzer und Passwörter einrichten
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/clock-setup/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Uhr einstellen
+<15>Dec 30 16:32:12 debconf: --> METAGET debian-installer/disk-detect/title Description
+<15>Dec 30 16:32:12 debconf: <-- 0 Festplatten erkennen
+<14>Dec 30 16:32:12 main-menu[887]: INFO: Menu item 'disk-detect' selected
+<15>Dec 30 16:32:12 debconf: --> SETTITLE debian-installer/disk-detect/title
+<15>Dec 30 16:32:12 debconf: <-- 0 OK
+<15>Dec 30 16:32:12 debconf: --> GET hw-detect/load-ide
+<15>Dec 30 16:32:12 debconf: <-- 0 false
+<15>Dec 30 16:32:14 debconf: --> PROGRESS START 0 1000 disk-detect/detect_progress_title
+<15>Dec 30 16:32:14 debconf: <-- 0 OK
+<15>Dec 30 16:32:14 debconf: --> PROGRESS INFO hw-detect/detect_progress_step
+<15>Dec 30 16:32:14 debconf: <-- 0 OK
+<13>Dec 30 16:32:14 net/hw-detect.hotplug: Detected hotpluggable network interface enp0s2
+<13>Dec 30 16:32:14 net/hw-detect.hotplug: Detected hotpluggable network interface lo
+<15>Dec 30 16:32:14 debconf: --> PROGRESS STEP 25
+<15>Dec 30 16:32:14 debconf: <-- 0 OK
+<15>Dec 30 16:32:14 debconf: --> PROGRESS STEP 25
+<15>Dec 30 16:32:14 debconf: <-- 0 OK
+<15>Dec 30 16:32:14 debconf: --> PROGRESS STEP 900
+<15>Dec 30 16:32:14 debconf: <-- 0 OK
+<15>Dec 30 16:32:14 debconf: --> PROGRESS SET 1000
+<15>Dec 30 16:32:14 debconf: <-- 0 OK
+<15>Dec 30 16:32:14 debconf: --> PROGRESS STOP
+<15>Dec 30 16:32:14 debconf: <-- 0 OK
+<15>Dec 30 16:32:14 debconf: --> GET hw-detect/firmware-lookup
+<15>Dec 30 16:32:14 debconf: <-- 0
+<13>Dec 30 16:32:15 check-missing-firmware: looking at dmesg again, restarting from timestamp: [   19.420125]
+<13>Dec 30 16:32:15 check-missing-firmware: timestamp found, truncating dmesg accordingly
+<13>Dec 30 16:32:15 check-missing-firmware: keeping timestamp (no new lines): [   19.420125]
+<13>Dec 30 16:32:15 check-missing-firmware: no missing firmware in loaded kernel modules
+<15>Dec 30 16:32:15 debconf: --> GET disk-detect/multipath/enable
+<15>Dec 30 16:32:15 debconf: <-- 0 false
+<15>Dec 30 16:32:15 debconf: --> GET hw-detect/firmware-lookup
+<15>Dec 30 16:32:15 debconf: <-- 0
+<13>Dec 30 16:32:16 check-missing-firmware: looking at dmesg again, restarting from timestamp: [   19.420125]
+<13>Dec 30 16:32:16 check-missing-firmware: timestamp found, truncating dmesg accordingly
+<13>Dec 30 16:32:16 check-missing-firmware: keeping timestamp (no new lines): [   19.420125]
+<13>Dec 30 16:32:16 check-missing-firmware: no missing firmware in loaded kernel modules
+<15>Dec 30 16:32:16 debconf: --> GET debconf/priority
+<15>Dec 30 16:32:16 debconf: <-- 0 critical
+<15>Dec 30 16:32:16 debconf: --> X_SAVE
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/localechooser/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Sprache wählen/Choose language
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/brltty-udeb/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Zugriff auf den Installer mittels Braille-Zeile
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/console-setup-udeb/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Tastatur konfigurieren
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/cdrom-detect/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Installationsmedium erkennen und einbinden
+<15>Dec 30 16:32:17 debconf: --> GET preseed/file
+<15>Dec 30 16:32:17 debconf: <-- 0 file:///cdrom/install/sandcore-dualboot.cfg
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/file-preseed/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Debconf-Vorkonfigurationsdatei laden
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/load-cdrom/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Installer-Komponenten vom Installationsmedium laden
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/ethdetect/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Netzwerk-Hardware erkennen
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/netcfg/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Netzwerk einrichten
+<15>Dec 30 16:32:17 debconf: --> GET preseed/url
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> GET rescue/enable
+<15>Dec 30 16:32:17 debconf: <-- 0 false
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/user-setup-udeb/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Benutzer und Passwörter einrichten
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/clock-setup/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Uhr einstellen
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/disk-detect/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Festplatten erkennen
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/partman-base/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Festplatten partitionieren
+<15>Dec 30 16:32:17 debconf: --> GET live-installer/enable
+<15>Dec 30 16:32:17 debconf: <-- 0 true
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/live-installer/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Das System installieren
+<15>Dec 30 16:32:17 debconf: --> GET live-installer/enable
+<15>Dec 30 16:32:17 debconf: <-- 0 true
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/apt-setup-udeb/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Paketmanager konfigurieren
+<15>Dec 30 16:32:17 debconf: --> GET live-installer/enable
+<15>Dec 30 16:32:17 debconf: <-- 0 true
+<15>Dec 30 16:32:17 debconf: --> GET depthcharge-tools-installer/board
+<15>Dec 30 16:32:17 debconf: <-- 0
+<13>Dec 30 16:32:17 depthcharge-tools-installer: Not installing to non-ChromeOS board.
+<15>Dec 30 16:32:17 debconf: --> GET grub-installer/skip
+<15>Dec 30 16:32:17 debconf: <-- 0 false
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/grub-installer/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Den GRUB-Bootloader installieren
+<15>Dec 30 16:32:17 debconf: --> GET systemd-boot-installer/skip
+<15>Dec 30 16:32:17 debconf: <-- 0 false
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/systemd-boot-installer/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Installieren des systemd-boot Bootloaders
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/nobootloader/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Ohne Bootloader fortfahren
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/finish-install/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Installation abschließen
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/cdebconf-priority/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Debconf-Priorität ändern
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/cdrom-checker/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Integrität des Installationsmediums prüfen
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/save-logs/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Installationsprotokolle speichern
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/di-utils-shell/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Eine Shell ausführen
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/eject-udeb/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Eine CD auswerfen
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/di-utils-reboot/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Installation abbrechen
+<15>Dec 30 16:32:17 debconf: --> GET preseed/url
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> SETTITLE debian-installer/main-menu-title
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> CAPB
+<15>Dec 30 16:32:17 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 16:32:17 debconf: --> SUBST debian-installer/main-menu MENU Sprache wählen/Choose language, Zugriff auf den Installer mittels Braille-Zeile, Tastatur konfigurieren, Installationsmedium erkennen und einbinden, Debconf-Vorkonfigurationsdatei laden, Installer-Komponenten vom Installationsmedium laden, Netzwerk-Hardware erkennen, Netzwerk einrichten, Benutzer und Passwörter einrichten, Uhr einstellen, Festplatten erkennen, Festplatten partitionieren, Das System installieren, Paketmanager konfigurieren, Den GRUB-Bootloader installieren, Installieren des systemd-boot Bootloaders, Ohne Bootloader fortfahren, Installation abschließen, Debconf-Priorität ändern, Integrität des Installationsmediums prüfen, Installationsprotokolle speichern, Eine Shell ausführen, Eine CD auswerfen, Installation abbrechen
+<15>Dec 30 16:32:17 debconf: Adding [MENU] -> [Sprache wählen/Choose language, Zugriff auf den Installer mittels Braille-Zeile, Tastatur konfigurieren, Installationsmedium erkennen und einbinden, Debconf-Vorkonfigurationsdatei laden, Installer-Komponenten vom Installationsmedium laden, Netzwerk-Hardware erkennen, Netzwerk einrichten, Benutzer und Passwörter einrichten, Uhr einstellen, Festplatten erkennen, Festplatten partitionieren, Das System installieren, Paketmanager konfigurieren, Den GRUB-Bootloader installieren, Installieren des systemd-boot Bootloaders, Ohne Bootloader fortfahren, Installation abschließen, Debconf-Priorität ändern, Integrität des Installationsmediums prüfen, Installationsprotokolle speichern, Eine Shell ausführen, Eine CD auswerfen, Installation abbrechen]
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/partman-base/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Festplatten partitionieren
+<15>Dec 30 16:32:17 debconf: --> SET debian-installer/main-menu Festplatten partitionieren
+<15>Dec 30 16:32:17 debconf: <-- 0 value set
+<15>Dec 30 16:32:17 debconf: --> INPUT medium debian-installer/main-menu
+<15>Dec 30 16:32:17 debconf: <-- 30 question skipped
+<15>Dec 30 16:32:17 debconf: --> GO
+<15>Dec 30 16:32:17 debconf: <-- 0 ok
+<15>Dec 30 16:32:17 debconf: --> GET debian-installer/main-menu
+<15>Dec 30 16:32:17 debconf: <-- 0 Festplatten partitionieren
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/localechooser/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Sprache wählen/Choose language
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/brltty-udeb/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Zugriff auf den Installer mittels Braille-Zeile
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/console-setup-udeb/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Tastatur konfigurieren
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/cdrom-detect/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Installationsmedium erkennen und einbinden
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/file-preseed/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Debconf-Vorkonfigurationsdatei laden
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/load-cdrom/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Installer-Komponenten vom Installationsmedium laden
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/ethdetect/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Netzwerk-Hardware erkennen
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/netcfg/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Netzwerk einrichten
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/network-preseed/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Debconf-Vorkonfigurationsdatei herunterladen
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/user-setup-udeb/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Benutzer und Passwörter einrichten
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/clock-setup/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Uhr einstellen
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/disk-detect/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Festplatten erkennen
+<15>Dec 30 16:32:17 debconf: --> METAGET debian-installer/partman-base/title Description
+<15>Dec 30 16:32:17 debconf: <-- 0 Festplatten partitionieren
+<14>Dec 30 16:32:17 main-menu[887]: INFO: Menu item 'partman-base' selected
+<15>Dec 30 16:32:17 debconf: --> SETTITLE debian-installer/partman-base/title
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> GET anna/retriever
+<15>Dec 30 16:32:17 debconf: <-- 0 cdrom-retriever
+<13>Dec 30 16:32:17 anna-install: Installing partman-auto-lvm
+<15>Dec 30 16:32:17 debconf: --> CAPB backup
+<15>Dec 30 16:32:17 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 16:32:17 debconf: --> GET apt-setup/_DEVEL_/repository
+<15>Dec 30 16:32:17 debconf: <-- 10 apt-setup/_DEVEL_/repository doesn't exist
+<15>Dec 30 16:32:17 debconf: --> GET anna/retriever
+<15>Dec 30 16:32:17 debconf: <-- 0 cdrom-retriever
+<15>Dec 30 16:32:17 anna[5750]: DEBUG: resolver (cdebconf-udeb): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5750]: DEBUG: resolver (di-utils): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5750]: DEBUG: resolver (kernel-image-6.12.117+deb13-amd64-di): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5750]: DEBUG: resolver (fat-modules): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5750]: DEBUG: resolver (libdebian-installer4-udeb): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5750]: DEBUG: resolver (archdetect): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5750]: DEBUG: resolver (hw-detect): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 debconf: --> PROGRESS START 0 8 anna/progress_title
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 anna[5750]: DEBUG: retrieving lvm2-udeb 2.03.31-2
+<15>Dec 30 16:32:17 debconf: --> SUBST anna/progress_step_retr PACKAGE lvm2-udeb
+<15>Dec 30 16:32:17 debconf: Adding [PACKAGE] -> [lvm2-udeb]
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> PROGRESS INFO anna/progress_step_retr
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 anna[5750]: DEBUG: retrieving libaio1-udeb 0.3.113-8+b1
+<15>Dec 30 16:32:17 debconf: --> SUBST anna/progress_step_retr PACKAGE libaio1-udeb
+<15>Dec 30 16:32:17 debconf: Adding [PACKAGE] -> [libaio1-udeb]
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> PROGRESS INFO anna/progress_step_retr
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 anna[5750]: DEBUG: retrieving partman-auto-lvm 103
+<15>Dec 30 16:32:17 debconf: --> SUBST anna/progress_step_retr PACKAGE partman-auto-lvm
+<15>Dec 30 16:32:17 debconf: Adding [PACKAGE] -> [partman-auto-lvm]
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> PROGRESS INFO anna/progress_step_retr
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> X_LOADTEMPLATEFILE /var/lib/dpkg/info/partman-auto-lvm.templates partman-auto-lvm
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> X_SAVE
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 anna[5750]: DEBUG: retrieving partman-lvm 156
+<15>Dec 30 16:32:17 debconf: --> SUBST anna/progress_step_retr PACKAGE partman-lvm
+<15>Dec 30 16:32:17 debconf: Adding [PACKAGE] -> [partman-lvm]
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> PROGRESS INFO anna/progress_step_retr
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> X_LOADTEMPLATEFILE /var/lib/dpkg/info/partman-lvm.templates partman-lvm
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> X_SAVE
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> SUBST anna/progress_step_conf PACKAGE lvm2-udeb
+<15>Dec 30 16:32:17 debconf: Adding [PACKAGE] -> [lvm2-udeb]
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> PROGRESS INFO anna/progress_step_conf
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> SUBST anna/progress_step_conf PACKAGE libaio1-udeb
+<15>Dec 30 16:32:17 debconf: Adding [PACKAGE] -> [libaio1-udeb]
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> PROGRESS INFO anna/progress_step_conf
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> SUBST anna/progress_step_conf PACKAGE partman-auto-lvm
+<15>Dec 30 16:32:17 debconf: Adding [PACKAGE] -> [partman-auto-lvm]
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> PROGRESS INFO anna/progress_step_conf
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> SUBST anna/progress_step_conf PACKAGE partman-lvm
+<15>Dec 30 16:32:17 debconf: Adding [PACKAGE] -> [partman-lvm]
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> PROGRESS INFO anna/progress_step_conf
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> PROGRESS STOP
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> GET anna/retriever
+<15>Dec 30 16:32:17 debconf: <-- 0 cdrom-retriever
+<13>Dec 30 16:32:17 anna-install: Installing partman-auto-crypto
+<15>Dec 30 16:32:17 debconf: --> CAPB backup
+<15>Dec 30 16:32:17 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 16:32:17 debconf: --> GET apt-setup/_DEVEL_/repository
+<15>Dec 30 16:32:17 debconf: <-- 10 apt-setup/_DEVEL_/repository doesn't exist
+<15>Dec 30 16:32:17 debconf: --> GET anna/retriever
+<15>Dec 30 16:32:17 debconf: <-- 0 cdrom-retriever
+<15>Dec 30 16:32:17 anna[5844]: DEBUG: resolver (cdebconf-udeb): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5844]: DEBUG: resolver (di-utils): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5844]: DEBUG: resolver (kernel-image-6.12.117+deb13-amd64-di): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5844]: DEBUG: resolver (fat-modules): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5844]: DEBUG: resolver (libdebian-installer4-udeb): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5844]: DEBUG: resolver (archdetect): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 anna[5844]: DEBUG: resolver (hw-detect): package doesn't exist (ignored)
+<15>Dec 30 16:32:17 debconf: --> PROGRESS START 0 4 anna/progress_title
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 anna[5844]: DEBUG: retrieving partman-auto-crypto 38
+<15>Dec 30 16:32:17 debconf: --> SUBST anna/progress_step_retr PACKAGE partman-auto-crypto
+<15>Dec 30 16:32:17 debconf: Adding [PACKAGE] -> [partman-auto-crypto]
+<15>Dec 30 16:32:17 debconf: <-- 0
+<15>Dec 30 16:32:17 debconf: --> PROGRESS INFO anna/progress_step_retr
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> X_LOADTEMPLATEFILE /var/lib/dpkg/info/partman-auto-crypto.templates partman-auto-crypto
+<15>Dec 30 16:32:17 debconf: <-- 0 OK
+<15>Dec 30 16:32:17 debconf: --> X_SAVE
+<15>Dec 30 16:32:18 debconf: <-- 0 OK
+<15>Dec 30 16:32:18 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:18 debconf: <-- 0 OK
+<15>Dec 30 16:32:18 anna[5844]: DEBUG: retrieving partman-crypto 134
+<15>Dec 30 16:32:18 debconf: --> SUBST anna/progress_step_retr PACKAGE partman-crypto
+<15>Dec 30 16:32:18 debconf: Adding [PACKAGE] -> [partman-crypto]
+<15>Dec 30 16:32:18 debconf: <-- 0
+<15>Dec 30 16:32:18 debconf: --> PROGRESS INFO anna/progress_step_retr
+<15>Dec 30 16:32:18 debconf: <-- 0 OK
+<15>Dec 30 16:32:18 debconf: --> X_LOADTEMPLATEFILE /var/lib/dpkg/info/partman-crypto.templates partman-crypto
+<15>Dec 30 16:32:18 debconf: <-- 0 OK
+<15>Dec 30 16:32:18 debconf: --> X_SAVE
+<15>Dec 30 16:32:18 debconf: <-- 0 OK
+<15>Dec 30 16:32:18 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:18 debconf: <-- 0 OK
+<15>Dec 30 16:32:18 debconf: --> SUBST anna/progress_step_conf PACKAGE partman-auto-crypto
+<15>Dec 30 16:32:18 debconf: Adding [PACKAGE] -> [partman-auto-crypto]
+<15>Dec 30 16:32:18 debconf: <-- 0
+<15>Dec 30 16:32:18 debconf: --> PROGRESS INFO anna/progress_step_conf
+<15>Dec 30 16:32:18 debconf: <-- 0 OK
+<15>Dec 30 16:32:18 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:18 debconf: <-- 0 OK
+<15>Dec 30 16:32:18 debconf: --> SUBST anna/progress_step_conf PACKAGE partman-crypto
+<15>Dec 30 16:32:18 debconf: Adding [PACKAGE] -> [partman-crypto]
+<15>Dec 30 16:32:18 debconf: <-- 0
+<15>Dec 30 16:32:18 debconf: --> PROGRESS INFO anna/progress_step_conf
+<15>Dec 30 16:32:18 debconf: <-- 0 OK
+<15>Dec 30 16:32:18 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:18 debconf: <-- 0 OK
+<15>Dec 30 16:32:18 debconf: --> PROGRESS STOP
+<15>Dec 30 16:32:18 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> CAPB backup align
+<15>Dec 30 16:32:20 debconf: <-- 0 multiselect backup progresscancel align escape plugin-terminal
+<15>Dec 30 16:32:20 debconf: --> PROGRESS START 0 23 partman/progress/init/title
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/early_command
+<15>Dec 30 16:32:20 debconf: <-- 10 partman/progress/init/early_command does not exist
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> GET partman/early_command
+<15>Dec 30 16:32:20 debconf: <-- 0 cd /usr/lib/partman/automatically_partition || cd /lib/partman/automatically_partition || exit 1; for way in *; do case "$way" in *biggest_free|*custom|_numbers|priority|question) ;; *) rm -rf "./$way" ;; esac; done
+<13>Dec 30 16:32:20 preseed: running preseed command partman/early_command: cd /usr/lib/partman/automatically_partition || cd /lib/partman/automatically_partition || exit 1; for way in *; do case "$way" in *biggest_free|*custom|_numbers|priority|question) ;; *) rm -rf "./$way" ;; esac; done
+<15>Dec 30 16:32:20 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/unsupported
+<15>Dec 30 16:32:20 debconf: <-- 10 partman/progress/init/unsupported does not exist
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/kernelmodules_basicfilesystems
+<15>Dec 30 16:32:20 debconf: <-- 10 partman/progress/init/kernelmodules_basicfilesystems does not exist
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/kernelmodules_btrfs
+<15>Dec 30 16:32:20 debconf: <-- 10 partman/progress/init/kernelmodules_btrfs does not exist
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<6>Dec 30 16:32:20 kernel: [   41.805577] raid6: avx2x4   gen() 38022 MB/s
+<6>Dec 30 16:32:20 kernel: [   41.873581] raid6: avx2x2   gen() 36820 MB/s
+<6>Dec 30 16:32:20 kernel: [   41.941580] raid6: avx2x1   gen() 27822 MB/s
+<6>Dec 30 16:32:20 kernel: [   41.941590] raid6: using algorithm avx2x4 gen() 38022 MB/s
+<6>Dec 30 16:32:20 kernel: [   42.009583] raid6: .... xor() 5322 MB/s, rmw enabled
+<6>Dec 30 16:32:20 kernel: [   42.009593] raid6: using avx2x2 recovery algorithm
+<6>Dec 30 16:32:20 kernel: [   42.014329] xor: automatically using best checksumming function   avx
+<6>Dec 30 16:32:20 kernel: [   42.213393] Btrfs loaded, zoned=yes, fsverity=yes
+<15>Dec 30 16:32:20 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/kernelmodules_ext3
+<15>Dec 30 16:32:20 debconf: <-- 10 partman/progress/init/kernelmodules_ext3 does not exist
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/kernelmodules_jfs
+<15>Dec 30 16:32:20 debconf: <-- 10 partman/progress/init/kernelmodules_jfs does not exist
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:20 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<6>Dec 30 16:32:20 kernel: [   42.261909] JFS: nTxBlock = 8192, nTxLock = 65536
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/kernelmodules_xfs
+<15>Dec 30 16:32:20 debconf: <-- 10 partman/progress/init/kernelmodules_xfs does not exist
+<15>Dec 30 16:32:20 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:20 debconf: <-- 0 OK
+<15>Dec 30 16:32:21 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:21 debconf: <-- 0 OK
+<6>Dec 30 16:32:21 kernel: [   42.622715] SGI XFS with ACLs, security attributes, realtime, quota, no debug enabled
+<15>Dec 30 16:32:21 debconf: --> PROGRESS INFO partman/progress/init/umount_target
+<15>Dec 30 16:32:21 debconf: <-- 10 partman/progress/init/umount_target does not exist
+<15>Dec 30 16:32:21 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:21 debconf: <-- 0 OK
+<15>Dec 30 16:32:21 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:21 debconf: <-- 0 OK
+<15>Dec 30 16:32:21 debconf: --> PROGRESS INFO partman/progress/init/md-devices
+<15>Dec 30 16:32:21 debconf: <-- 10 partman/progress/init/md-devices does not exist
+<15>Dec 30 16:32:21 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:21 debconf: <-- 0 OK
+<15>Dec 30 16:32:21 debconf: --> REGISTER partman-md/confirm partman-md/confirm_nooverwrite
+<15>Dec 30 16:32:21 debconf: <-- 0
+<13>Dec 30 16:32:23 md-devices: mdadm: No arrays found in config file or automatically
+<13>Dec 30 16:32:23 md-devices: mdadm: --auto is deprecated and will be removed in future releases.
+<15>Dec 30 16:32:23 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:23 debconf: <-- 0 OK
+<15>Dec 30 16:32:23 debconf: --> PROGRESS INFO partman/progress/init/lvm-devices
+<15>Dec 30 16:32:23 debconf: <-- 10 partman/progress/init/lvm-devices does not exist
+<15>Dec 30 16:32:23 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:23 debconf: <-- 0 OK
+<15>Dec 30 16:32:23 debconf: --> REGISTER partman-lvm/confirm partman-lvm/confirm_nooverwrite
+<15>Dec 30 16:32:23 debconf: <-- 0
+<4>Dec 30 16:32:24 kernel: [   46.369071] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+<6>Dec 30 16:32:24 kernel: [   46.369118] device-mapper: uevent: version 1.0.3
+<6>Dec 30 16:32:24 kernel: [   46.369372] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+<13>Dec 30 16:32:24 partman:   No matching physical volumes found
+<15>Dec 30 16:32:25 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/parted
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> GET partman/alignment
+<15>Dec 30 16:32:25 debconf: <-- 0 optimal
+<15>Dec 30 16:32:25 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<6>Dec 30 16:32:25 kernel: [   46.845515]  nvme0n1: p1 p2 p3 p4 p5
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/dump
+<15>Dec 30 16:32:25 debconf: <-- 10 partman/progress/init/dump does not exist
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/iscsi
+<15>Dec 30 16:32:25 debconf: <-- 10 partman/progress/init/iscsi does not exist
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/md
+<15>Dec 30 16:32:25 debconf: <-- 10 partman/progress/init/md does not exist
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/biosgrub
+<15>Dec 30 16:32:25 debconf: <-- 10 partman/progress/init/biosgrub does not exist
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/cros
+<15>Dec 30 16:32:25 debconf: <-- 10 partman/progress/init/cros does not exist
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/efi
+<15>Dec 30 16:32:25 debconf: <-- 10 partman/progress/init/efi does not exist
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/lvm
+<15>Dec 30 16:32:25 debconf: <-- 10 partman/progress/init/lvm does not exist
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> PROGRESS INFO partman/progress/init/crypto
+<15>Dec 30 16:32:25 debconf: <-- 0 OK
+<15>Dec 30 16:32:25 debconf: --> REGISTER partman-crypto/confirm partman-crypto/confirm_nooverwrite
+<15>Dec 30 16:32:25 debconf: <-- 0
+<15>Dec 30 16:32:26 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:26 debconf: <-- 0 OK
+<15>Dec 30 16:32:26 debconf: --> PROGRESS INFO partman/progress/init/update_partitions
+<15>Dec 30 16:32:26 debconf: <-- 0 OK
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/text/free_space description
+<15>Dec 30 16:32:26 debconf: <-- 0 FREIER SPEICHER
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/method_short/efi description
+<15>Dec 30 16:32:26 debconf: <-- 0 ESP
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/text/number description
+<15>Dec 30 16:32:26 debconf: <-- 0 Nr. %s
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/text/number description
+<15>Dec 30 16:32:26 debconf: <-- 0 Nr. %s
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/filesystem_short/ntfs description
+<15>Dec 30 16:32:26 debconf: <-- 0 ntfs
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/text/number description
+<15>Dec 30 16:32:26 debconf: <-- 0 Nr. %s
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/text/free_space description
+<15>Dec 30 16:32:26 debconf: <-- 0 FREIER SPEICHER
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/filesystem_short/ntfs description
+<15>Dec 30 16:32:26 debconf: <-- 0 ntfs
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/text/number description
+<15>Dec 30 16:32:26 debconf: <-- 0 Nr. %s
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/filesystem_short/ext4 description
+<15>Dec 30 16:32:26 debconf: <-- 0 ext4
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/text/number description
+<15>Dec 30 16:32:26 debconf: <-- 0 Nr. %s
+<15>Dec 30 16:32:26 debconf: --> METAGET partman/text/free_space description
+<15>Dec 30 16:32:26 debconf: <-- 0 FREIER SPEICHER
+<15>Dec 30 16:32:27 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:27 debconf: <-- 0 OK
+<15>Dec 30 16:32:27 debconf: --> PROGRESS INFO partman/progress/init/filesystems_detected
+<15>Dec 30 16:32:27 debconf: <-- 10 partman/progress/init/filesystems_detected does not exist
+<15>Dec 30 16:32:27 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:27 debconf: <-- 0 OK
+<15>Dec 30 16:32:27 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:27 debconf: <-- 0 OK
+<15>Dec 30 16:32:27 debconf: --> PROGRESS INFO partman/progress/init/autouse_swap
+<15>Dec 30 16:32:27 debconf: <-- 10 partman/progress/init/autouse_swap does not exist
+<15>Dec 30 16:32:27 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:27 debconf: <-- 0 OK
+<15>Dec 30 16:32:27 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:27 debconf: <-- 0 OK
+<15>Dec 30 16:32:27 debconf: --> PROGRESS INFO partman/progress/init/backup
+<15>Dec 30 16:32:27 debconf: <-- 10 partman/progress/init/backup does not exist
+<15>Dec 30 16:32:27 debconf: --> PROGRESS INFO partman/progress/init/fallback
+<15>Dec 30 16:32:27 debconf: <-- 0 OK
+<15>Dec 30 16:32:27 debconf: --> PROGRESS STEP 1
+<15>Dec 30 16:32:27 debconf: <-- 0 OK
+<15>Dec 30 16:32:27 debconf: --> PROGRESS STOP
+<15>Dec 30 16:32:27 debconf: <-- 0 OK
+<15>Dec 30 16:32:27 debconf: --> RESET partman-target/arch_help/amd64/efi
+<15>Dec 30 16:32:27 debconf: <-- 10 partman-target/arch_help/amd64/efi doesn't exist
+<15>Dec 30 16:32:27 debconf: --> SUBST partman-target/arch_help/amd64/efi BOOTABLE B
+<15>Dec 30 16:32:27 debconf: <-- 10 partman-target/arch_help/amd64/efi doesn't exist
+<15>Dec 30 16:32:27 debconf: --> RESET partman-target/help
+<15>Dec 30 16:32:27 debconf: <-- 0
+<15>Dec 30 16:32:27 debconf: --> METAGET partman-target/arch_help/amd64/efi description
+<15>Dec 30 16:32:27 debconf: <-- 10 partman-target/arch_help/amd64/efi doesn't exist
+<15>Dec 30 16:32:27 debconf: --> SUBST partman-target/help ARCHITECTURE_HELP
+<15>Dec 30 16:32:27 debconf: Adding [ARCHITECTURE_HELP] -> []
+<15>Dec 30 16:32:27 debconf: <-- 0
+<15>Dec 30 16:32:27 debconf: --> SUBST partman-target/help KEEP K
+<15>Dec 30 16:32:27 debconf: Adding [KEEP] -> [K]
+<15>Dec 30 16:32:27 debconf: <-- 0
+<15>Dec 30 16:32:27 debconf: --> SUBST partman-target/help DESTROY F
+<15>Dec 30 16:32:27 debconf: Adding [DESTROY] -> [F]
+<15>Dec 30 16:32:27 debconf: <-- 0
+<15>Dec 30 16:32:27 debconf: --> SUBST partman-target/help FORMAT f
+<15>Dec 30 16:32:27 debconf: Adding [FORMAT] -> [f]
+<15>Dec 30 16:32:27 debconf: <-- 0
+<15>Dec 30 16:32:27 debconf: --> METAGET partman/text/scsi_disk description
+<15>Dec 30 16:32:27 debconf: <-- 0 SCSI%s (%s,%s,%s) (%s)
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/method
+<15>Dec 30 16:32:27 debconf: <-- 0
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/disk
+<15>Dec 30 16:32:27 debconf: <-- 0
+<15>Dec 30 16:32:27 debconf: --> METAGET partman-auto/text/use_biggest_free description
+<15>Dec 30 16:32:27 debconf: <-- 0 Geführt - den größten freien Speicherbereich verwenden
+<15>Dec 30 16:32:27 debconf: --> METAGET partman-auto/text/custom_partitioning description
+<15>Dec 30 16:32:27 debconf: <-- 0 Manuell
+<15>Dec 30 16:32:27 debconf: --> METAGET partman-auto/init_automatically_partition choices-c
+<15>Dec 30 16:32:27 debconf: <-- 0
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/init_automatically_partition
+<15>Dec 30 16:32:27 debconf: <-- 0 biggest_free
+<15>Dec 30 16:32:27 debconf: --> SET partman-auto/init_automatically_partition 20biggest_free__________/var/lib/partman/devices/=dev=nvme0n1//4417650688-5361369087
+<15>Dec 30 16:32:27 debconf: <-- 0 value set
+<15>Dec 30 16:32:27 debconf: --> SUBST partman-auto/init_automatically_partition CHOICES 20biggest_free__________/var/lib/partman/devices/=dev=nvme0n1//4417650688-5361369087, 80custom__________custom
+<15>Dec 30 16:32:27 debconf: Adding [CHOICES] -> [20biggest_free__________/var/lib/partman/devices/=dev=nvme0n1//4417650688-5361369087, 80custom__________custom]
+<15>Dec 30 16:32:27 debconf: <-- 0
+<15>Dec 30 16:32:27 debconf: --> SUBST partman-auto/init_automatically_partition DESCRIPTIONS Geführt - den größten freien Speicherbereich verwenden, Manuell
+<15>Dec 30 16:32:27 debconf: Adding [DESCRIPTIONS] -> [Geführt - den größten freien Speicherbereich verwenden, Manuell]
+<15>Dec 30 16:32:27 debconf: <-- 0
+<15>Dec 30 16:32:27 debconf: --> INPUT critical partman-auto/init_automatically_partition
+<15>Dec 30 16:32:27 debconf: <-- 30 question skipped
+<15>Dec 30 16:32:27 debconf: --> GO
+<15>Dec 30 16:32:27 debconf: <-- 0 ok
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/init_automatically_partition
+<15>Dec 30 16:32:27 debconf: <-- 0 20biggest_free__________/var/lib/partman/devices/=dev=nvme0n1//4417650688-5361369087
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/expert_recipe
+<15>Dec 30 16:32:27 debconf: <-- 0 sandcore :: 90 100 512 free $iflabel{ gpt } $reusemethod{ } method{ efi } format{ } . 25000 30000 -1 ext4 method{ format } format{ } use_filesystem{ } filesystem{ ext4 } mountpoint{ / } . 2000 2100 4000 linux-swap method{ swap } format{ } .
+<15>Dec 30 16:32:27 debconf: --> SET partman-auto/expert_recipe_file /tmp/expert_recipe
+<15>Dec 30 16:32:27 debconf: <-- 0 value set
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/expert_recipe_file
+<15>Dec 30 16:32:27 debconf: <-- 0 /tmp/expert_recipe
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/cap-ram
+<15>Dec 30 16:32:27 debconf: <-- 0 false
+<15>Dec 30 16:32:27 debconf: --> METAGET sandcore description
+<15>Dec 30 16:32:27 debconf: <-- 10 sandcore doesn't exist
+<13>Dec 30 16:32:27 partman-auto: Available disk space (943) too small for expert recipe (27000); skipping
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/choose_recipe
+<15>Dec 30 16:32:27 debconf: <-- 0
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/cap-ram
+<15>Dec 30 16:32:27 debconf: <-- 0 false
+<15>Dec 30 16:32:27 debconf: --> METAGET partman-auto/text/atomic_scheme description
+<15>Dec 30 16:32:27 debconf: <-- 0 Alle Dateien auf eine Partition, für Anfänger empfohlen
+<15>Dec 30 16:32:27 debconf: --> GET partman/default_filesystem
+<15>Dec 30 16:32:27 debconf: <-- 0 ext4
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/cap-ram
+<15>Dec 30 16:32:27 debconf: <-- 0 false
+<15>Dec 30 16:32:27 debconf: --> METAGET partman-auto/text/home_scheme description
+<15>Dec 30 16:32:27 debconf: <-- 0 Separate /home-Partition
+<15>Dec 30 16:32:27 debconf: --> GET partman/default_filesystem
+<15>Dec 30 16:32:27 debconf: <-- 0 ext4
+<15>Dec 30 16:32:27 debconf: --> GET partman/default_filesystem
+<15>Dec 30 16:32:27 debconf: <-- 0 ext4
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/cap-ram
+<15>Dec 30 16:32:27 debconf: <-- 0 false
+<15>Dec 30 16:32:27 debconf: --> METAGET partman-auto/text/multi_scheme description
+<15>Dec 30 16:32:27 debconf: <-- 0 Separate /home-, /var- und /tmp-Partitionen
+<15>Dec 30 16:32:27 debconf: --> GET partman/default_filesystem
+<15>Dec 30 16:32:27 debconf: <-- 0 ext4
+<15>Dec 30 16:32:27 debconf: --> GET partman/default_filesystem
+<15>Dec 30 16:32:27 debconf: <-- 0 ext4
+<15>Dec 30 16:32:27 debconf: --> GET partman/default_filesystem
+<15>Dec 30 16:32:27 debconf: <-- 0 ext4
+<15>Dec 30 16:32:27 debconf: --> GET partman/default_filesystem
+<15>Dec 30 16:32:27 debconf: <-- 0 ext4
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/cap-ram
+<15>Dec 30 16:32:27 debconf: <-- 0 false
+<15>Dec 30 16:32:27 debconf: --> METAGET partman-auto/text/server_scheme description
+<15>Dec 30 16:32:27 debconf: <-- 0 Separate /var- und /srv-Partitionen, Swap < 1GB (für Server)
+<15>Dec 30 16:32:27 debconf: --> GET partman/default_filesystem
+<15>Dec 30 16:32:27 debconf: <-- 0 ext4
+<15>Dec 30 16:32:27 debconf: --> GET partman/default_filesystem
+<15>Dec 30 16:32:27 debconf: <-- 0 ext4
+<15>Dec 30 16:32:27 debconf: --> GET partman/default_filesystem
+<15>Dec 30 16:32:27 debconf: <-- 0 ext4
+<15>Dec 30 16:32:27 debconf: --> GET partman-auto/cap-ram
+<15>Dec 30 16:32:27 debconf: <-- 0 false
+<15>Dec 30 16:32:27 debconf: --> METAGET partman-auto/text/small_disk description
+<15>Dec 30 16:32:27 debconf: <-- 0 Partitionsschema für kleine Platten (< 10 GB)
+<15>Dec 30 16:32:28 debconf: --> GET partman/default_filesystem
+<15>Dec 30 16:32:28 debconf: <-- 0 ext4
+<15>Dec 30 16:32:28 debconf: --> INPUT critical partman-auto/no_recipe
+<15>Dec 30 16:32:28 debconf: <-- 0 question will be asked
+<15>Dec 30 16:32:28 debconf: --> GO

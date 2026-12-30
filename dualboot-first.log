@@ -1,0 +1,69 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "debian" from HD(1,GPT,870E4415-5EA6-4EE0-958D-F20E99DEBF36,0x800,0x32000)/\EFI\debian\shimx64.efi
+BdsDxe: starting Boot0001 "debian" from HD(1,GPT,870E4415-5EA6-4EE0-958D-F20E99DEBF36,0x800,0x32000)/\EFI\debian\shimx64.efi
+SANDCORE-TEST-BEGIN installed system, first
+od: /sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c: No such file or directory
+INFO SecureBoot=
+PASS started from the disk
+PASS login screen is up
+sandcore 0.1.0
+PASS sandcore is installed
+NAME         SIZE FSTYPE PARTTYPENAME                 MOUNTPOINTS
+sr0         1024M                                     
+vda          504M                                     
+└─vda1       504M vfat   FAT16                        /run/sctest
+nvme0n1     45.2G                                     
+├─nvme0n1p1  100M vfat   EFI System                   /boot/efi
+├─nvme0n1p2   16M        Microsoft reserved           
+├─nvme0n1p3    4G ntfs   Microsoft basic data         
+├─nvme0n1p4  600M ntfs   Windows recovery environment 
+├─nvme0n1p5  512M ext4   Linux filesystem             
+├─nvme0n1p6   38G ext4   Linux filesystem             /
+└─nvme0n1p7    2G swap   Linux swap                   [SWAP]
+/boot/efi/EFI/Microsoft/Boot/bootmgfw.efi
+/boot/efi/EFI/Microsoft/Boot/BCD
+/boot/efi/EFI/Boot/bootx64.efi
+/boot/efi/EFI/debian/shimx64.efi
+/boot/efi/EFI/debian/grubx64.efi
+/boot/efi/EFI/debian/mmx64.efi
+/boot/efi/EFI/debian/fbx64.efi
+/boot/efi/EFI/debian/BOOTX64.CSV
+/boot/efi/EFI/debian/grub.cfg
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p6   38G  2.4G   33G   7% /
+/dev/nvme0n1p1   99M   25M   74M  26% /boot/efi
+BootCurrent: 0001
+Timeout: 0 seconds
+BootOrder: 0001,0000,0002,0003,0004,0005,0006,0007,0008
+Boot0000* UiApp	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(462caa21-7614-4503-836e-8ab6f4662331)
+Boot0001* debian	HD(1,GPT,870e4415-5ea6-4ee0-958d-f20e99debf36,0x800,0x32000)/File(\EFI\debian\shimx64.efi)
+Boot0002* UEFI QEMU NVMe Ctrl sandcoretest 1	PciRoot(0x0)/Pci(0x3,0x0)/NVMe(0x1,00-00-00-00-00-00-00-00){auto_created_boot_option}
+Boot0003* UEFI Misc Device	PciRoot(0x0)/Pci(0x4,0x0){auto_created_boot_option}
+Boot0004* UEFI PXEv4 (MAC:525400123456)	PciRoot(0x0)/Pci(0x2,0x0)/MAC(525400123456,1)/IPv4(0.0.0.00.0.0.0,0,0){auto_created_boot_option}
+Boot0005* UEFI PXEv6 (MAC:525400123456)	PciRoot(0x0)/Pci(0x2,0x0)/MAC(525400123456,1)/IPv6([::]:<->[::]:,0,0){auto_created_boot_option}
+Boot0006* UEFI HTTPv4 (MAC:525400123456)	PciRoot(0x0)/Pci(0x2,0x0)/MAC(525400123456,1)/IPv4(0.0.0.00.0.0.0,0,0)/Uri(){auto_created_boot_option}
+Boot0007* UEFI HTTPv6 (MAC:525400123456)	PciRoot(0x0)/Pci(0x2,0x0)/MAC(525400123456,1)/IPv6([::]:<->[::]:,0,0)/Uri(){auto_created_boot_option}
+Boot0008* EFI Internal Shell	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(7c04a583-9e3e-4f1c-ad65-e05268d0b4d1)
+PASS live packages are gone
+PASS the user can use sudo
+PASS the clock is kept as Windows expects
+PASS keyboard layout kept
+PASS packages are consistent
+grep: /etc/apt/sources.list: No such file or directory
+URIs: http://deb.debian.org/debian
+Suites: trixie trixie-updates trixie-backports
+URIs: http://security.debian.org/debian-security
+Suites: trixie-security
+grep: /etc/apt/sources.list: No such file or directory
+PASS updates do not need the USB stick
+PASS security updates are set up
+INFO clock: Wed Dec 30 17:34:40 CET 2026 NTPSynchronized=no
+PASS package lists load
+PASS driver updates arrive
+PASS German is set up
+READY-FOR-LOGIN
+PASS login starts Sway
+PASS the setup assistant opens
+PASS boot menu offers: Windows Boot Manager (on /dev/nvme0n1p1)
+PASS Windows chosen for the next start
+INFO failed units: 
+SANDCORE-TEST-END failures=0
