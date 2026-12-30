@@ -1,0 +1,132 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+SANDCORE-TEST-BEGIN 7.3.8+deb13-amd64 UEFI
+INFO SecureBoot=1
+PASS Sway session is up
+PASS the setup assistant opens by itself
+Removed. horizon-launcher is Sandcore's own build again.
+== real launcher
+{
+  "accounts": [],
+  "sign_in_configured": false,
+  "owner": false
+}
+PASS launcher runs
+== Horizon's own launcher
+own build: error: This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID), so it can't start the game.
+PASS wrong checksum refused
+Downloading Horizon's launcher 0.2.163 from
+https://github.com/horizon-rust/horizon/releases/download/launcher@0.2.163/horizon-launcher-linux-x86_64.tar.gz
+Checksum correct, installed. Next: horizon-launcher account sign-in
+PASS installed
+{
+  "accounts": [],
+  "sign_in_configured": true,
+  "owner": false
+}
+PASS it runs
+Horizon's: Horizon: could not reach Microsoft: Dns; io=Uncategorized
+error: Could not reach Microsoft: the server's address could not be found (DNS). Check your internet connection.
+PASS it has Microsoft sign-in
+Removed. horizon-launcher is Sandcore's own build again.
+PASS removed
+== setup assistant
+INFO kernel and drivers: firmware-amd-graphics 20261124-1~bpo13+1  linux-image-amd64 7.3.8-1~bpo13+1  mesa-vulkan-drivers 26.1.6-1~bpo13+1  
+PASS keyboard layout
+This prepares Minecraft in five steps. You need a Microsoft account that owns Minecraft: Java
+Edition, and a phone or another computer for signing in.
+You are trying Sandcore from the USB stick: everything here is forgotten when you switch off.
+
+[1m1/5  Internet[0m
+Connected.
+
+[1m2/5  Launcher[0m
+Ready.
+
+[1m3/5  Microsoft account[0m
+Open the address below on your phone, enter the code, and sign in there.
+
+Playing as Alex.
+
+[1m4/5  Horizon[0m
+
+[1m5/5  Minecraft's files[0m
+Created main: /home/user/.config/sandcore/instances/main.toml
+
+[1mDone[0m
+Windows key + 2       shows the games          Windows key + 1   comes back here
+Windows key + Enter   opens a terminal         Windows key + L   opens the launcher
+sandcore start main   starts Minecraft         sandcore stop main   saves and closes it
+
+PASS steps = account sign-in,account sign-in,install latest,prepare --download
+PASS it finishes
+PASS first instance
+PASS steps repeated by a second run = 4
+== instances
+Created alpha: /home/user/.config/sandcore/instances/alpha.toml
+Created beta: /home/user/.config/sandcore/instances/beta.toml
+Created lobby: /home/user/.config/sandcore/instances/lobby.toml
+Created hog: /home/user/.config/sandcore/instances/hog.toml
+Created huge: /home/user/.config/sandcore/instances/huge.toml
+Started alpha
+PASS start alpha
+Started beta
+PASS start beta
+Started lobby
+PASS start lobby
+cgroup of alpha: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-alpha.service
+PASS alpha memory.max = 536870912
+PASS alpha memory.swap.max = 0
+PASS alpha cpu.weight = 50
+PASS alpha cpuset.cpus = 0
+PASS alpha has all 3 processes in its cgroup
+cgroup of beta: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-beta.service
+PASS beta memory.max = 402653184
+PASS beta memory.swap.max = 0
+PASS beta cpu.weight = 300
+PASS beta cpuset.cpus = 0-1
+PASS beta has all 3 processes in its cgroup
+cgroup of lobby: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-lobby.service
+PASS lobby memory.max = 268435456
+PASS lobby memory.swap.max = 0
+PASS lobby cpu.weight = 100
+PASS lobby cpuset.cpus = 
+PASS lobby has all 3 processes in its cgroup
+NAME                 STATE          MEM MB   MAX MB WEIGHT CPUS         PROCS  LIMITS
+alpha                active              0      512     50 0                3  enforced
+beta                 active              0      384    300 0-1              3  enforced
+hog                  inactive            -        -      - all              -  -
+huge                 inactive            -        -      - all              -  -
+lobby                active              0      256    100 all              3  enforced
+PASS enforced instances = 3
+Hint: You are currently not seeing messages from the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+PASS alpha plays as Alex
+Hint: You are currently not seeing messages from the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+PASS beta plays as Steve
+PASS background profile written
+PASS server port written
+== budgets
+PASS refused: warning: alpha already plays as Alex; a server keeps only one of them
+error: huge was not started: memory budget exceeded: it needs 1001535 MiB, running instances may use 1184 of 3365 MiB (3877 MiB RAM less 512 MiB reserved; this GPU shares system memory)
+== a limit that is reached
+warning: alpha already plays as Alex; a server keeps only one of them
+Started hog
+PASS start hog
+PASS hog ends as = oom-kill
+PASS alpha after the kill = active
+== restart and stop
+Started beta
+PASS restart beta
+Stopped 3
+PASS stop-all
+PASS left-over processes = 0
+== app store
+INFO gnome-software idle memory: 143 MiB
+PASS Flathub is set up
+INFO memory in use when idle: 683 MiB
+INFO failed units: 
+SANDCORE-TEST-END failures=0

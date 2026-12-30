@@ -1,0 +1,781 @@
+Unable to find image 'debian:13' locally
+13: Pulling from library/debian
+b0a8c25fcc4a: Pulling fs layer
+b0a8c25fcc4a: Verifying Checksum
+b0a8c25fcc4a: Download complete
+b0a8c25fcc4a: Pull complete
+Digest: sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
+Status: Downloaded newer image for debian:13
+Hit:1 http://deb.debian.org/debian trixie InRelease
+Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [328 kB]
+Fetched 10.1 MB in 1s (13.9 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  adduser ipxe-qemu libaio1t64 libasound2-data libasound2t64 libatomic1
+  libbpf1 libbrlapi0.8 libcacard0 libcapstone5 libdaxctl1 libelf1t64 libexecs1
+  libexpat1 libfdt1 libffi8 libfuse3-4 libglib2.0-0t64 libgnutls30t64
+  libibverbs1 libidn2-0 libjpeg62-turbo libkmod2 libncursesw6 libndctl6
+  libnl-3-200 libnl-route-3-200 libnspr4 libnss3 libnuma1 libp11-kit0
+  libpcsclite1 libpixman-1-0 libpmem1 libpng16-16t64 libpython3-stdlib
+  libpython3.13-minimal libpython3.13-stdlib librdmacm1t64 libreadline8t64
+  libsasl2-2 libsasl2-modules-db libslirp0 libtasn1-6 libunistring5 liburing2
+  libusb-1.0-0 libusbredirparser1t64 libvdeplug2t64 media-types netbase
+  python3-minimal python3.13 python3.13-minimal qemu-system-common
+  qemu-system-data readline-common seabios
+Suggested packages:
+  liblocale-gettext-perl perl cron quota alsa-utils libasound2-plugins fuse3
+  low-memory-monitor gnutls-bin pcscd python3-doc python3-tk python3-venv
+  python3.13-venv python3.13-doc binutils binfmt-support samba vde2
+  readline-doc
+Recommended packages:
+  alsa-ucm-conf alsa-topology-conf libglib2.0-data shared-mime-info
+  xdg-user-dirs ibverbs-providers libgpm2 libsasl2-modules ca-certificates
+  qemu-utils qemu-system-gui qemu-system-modules-spice
+  qemu-system-modules-opengl qemu-block-extra
+The following NEW packages will be installed:
+  adduser ipxe-qemu libaio1t64 libasound2-data libasound2t64 libatomic1
+  libbpf1 libbrlapi0.8 libcacard0 libcapstone5 libdaxctl1 libelf1t64 libexecs1
+  libexpat1 libfdt1 libffi8 libfuse3-4 libglib2.0-0t64 libgnutls30t64
+  libibverbs1 libidn2-0 libjpeg62-turbo libkmod2 libncursesw6 libndctl6
+  libnl-3-200 libnl-route-3-200 libnspr4 libnss3 libnuma1 libp11-kit0
+  libpcsclite1 libpixman-1-0 libpmem1 libpng16-16t64 libpython3-stdlib
+  libpython3.13-minimal libpython3.13-stdlib librdmacm1t64 libreadline8t64
+  libsasl2-2 libsasl2-modules-db libslirp0 libtasn1-6 libunistring5 liburing2
+  libusb-1.0-0 libusbredirparser1t64 libvdeplug2t64 media-types netbase ovmf
+  python3 python3-minimal python3.13 python3.13-minimal qemu-system-common
+  qemu-system-data qemu-system-x86 readline-common seabios
+0 upgraded, 61 newly installed, 0 to remove and 0 not upgraded.
+Need to get 36.3 MB of archives.
+After this operation, 171 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+Get:2 http://deb.debian.org/debian trixie/main amd64 libpython3.13-minimal amd64 3.13.5-2+deb13u5 [863 kB]
+Get:3 http://deb.debian.org/debian trixie/main amd64 python3.13-minimal amd64 3.13.5-2+deb13u5 [2225 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 python3-minimal amd64 3.13.5-1 [27.2 kB]
+Get:5 http://deb.debian.org/debian trixie/main amd64 media-types all 13.0.0 [29.3 kB]
+Get:6 http://deb.debian.org/debian trixie/main amd64 netbase all 6.5 [12.4 kB]
+Get:7 http://deb.debian.org/debian trixie/main amd64 libffi8 amd64 3.4.8-2 [24.1 kB]
+Get:8 http://deb.debian.org/debian trixie/main amd64 libncursesw6 amd64 6.5+20250216-2 [135 kB]
+Get:9 http://deb.debian.org/debian trixie/main amd64 readline-common all 8.2-6 [69.4 kB]
+Get:10 http://deb.debian.org/debian trixie/main amd64 libreadline8t64 amd64 8.2-6 [169 kB]
+Get:11 http://deb.debian.org/debian trixie/main amd64 libpython3.13-stdlib amd64 3.13.5-2+deb13u5 [1959 kB]
+Get:12 http://deb.debian.org/debian trixie/main amd64 python3.13 amd64 3.13.5-2+deb13u5 [757 kB]
+Get:13 http://deb.debian.org/debian trixie/main amd64 libpython3-stdlib amd64 3.13.5-1 [10.2 kB]
+Get:14 http://deb.debian.org/debian trixie/main amd64 python3 amd64 3.13.5-1 [28.2 kB]
+Get:15 http://deb.debian.org/debian trixie/main amd64 adduser all 3.152 [191 kB]
+Get:16 http://deb.debian.org/debian trixie/main amd64 ipxe-qemu all 1.21.1+git20250501.dad20602+dfsg-1 [1225 kB]
+Get:17 http://deb.debian.org/debian trixie/main amd64 libaio1t64 amd64 0.3.113-8+b1 [14.9 kB]
+Get:18 http://deb.debian.org/debian trixie/main amd64 libasound2-data all 1.2.14-1+deb13u1 [21.2 kB]
+Get:19 http://deb.debian.org/debian trixie/main amd64 libasound2t64 amd64 1.2.14-1+deb13u1 [381 kB]
+Get:20 http://deb.debian.org/debian trixie/main amd64 libatomic1 amd64 14.2.0-19 [9308 B]
+Get:21 http://deb.debian.org/debian trixie/main amd64 libelf1t64 amd64 0.192-4 [189 kB]
+Get:22 http://deb.debian.org/debian trixie/main amd64 libbpf1 amd64 1:1.5.0-3 [169 kB]
+Get:23 http://deb.debian.org/debian trixie/main amd64 libbrlapi0.8 amd64 6.7-3.1+deb13u5 [93.2 kB]
+Get:24 http://deb.debian.org/debian trixie/main amd64 libglib2.0-0t64 amd64 2.84.4-3~deb13u5 [1521 kB]
+Get:25 http://deb.debian.org/debian trixie/main amd64 libnspr4 amd64 2:4.36-1 [110 kB]
+Get:26 http://deb.debian.org/debian trixie/main amd64 libnss3 amd64 2:3.110-1+deb13u5 [1393 kB]
+Get:27 http://deb.debian.org/debian trixie/main amd64 libpcsclite1 amd64 2.3.3-1 [55.2 kB]
+Get:28 http://deb.debian.org/debian trixie/main amd64 libcacard0 amd64 1:2.8.0-3+b2 [90.9 kB]
+Get:29 http://deb.debian.org/debian trixie/main amd64 libcapstone5 amd64 5.0.7-1~deb13u1 [778 kB]
+Get:30 http://deb.debian.org/debian trixie/main amd64 libkmod2 amd64 34.2-2 [63.2 kB]
+Get:31 http://deb.debian.org/debian trixie/main amd64 libdaxctl1 amd64 81-1 [22.2 kB]
+Get:32 http://deb.debian.org/debian trixie/main amd64 libexecs1 amd64 1.4-2+b2 [7820 B]
+Get:33 http://deb.debian.org/debian trixie/main amd64 libfdt1 amd64 1.7.2-2+b1 [20.0 kB]
+Get:34 http://deb.debian.org/debian trixie/main amd64 libfuse3-4 amd64 3.17.2-3 [98.7 kB]
+Get:35 http://deb.debian.org/debian trixie/main amd64 libunistring5 amd64 1.3-2 [477 kB]
+Get:36 http://deb.debian.org/debian trixie/main amd64 libidn2-0 amd64 2.3.8-2 [109 kB]
+Get:37 http://deb.debian.org/debian trixie/main amd64 libp11-kit0 amd64 0.25.5-3 [425 kB]
+Get:38 http://deb.debian.org/debian trixie/main amd64 libtasn1-6 amd64 4.20.0-2+deb13u1 [50.1 kB]
+Get:39 http://deb.debian.org/debian trixie/main amd64 libgnutls30t64 amd64 3.8.9-3+deb13u4 [1469 kB]
+Get:40 http://deb.debian.org/debian trixie/main amd64 libnl-3-200 amd64 3.7.0-2 [59.4 kB]
+Get:41 http://deb.debian.org/debian trixie/main amd64 libnl-route-3-200 amd64 3.7.0-2 [182 kB]
+Get:42 http://deb.debian.org/debian trixie/main amd64 libibverbs1 amd64 56.1-1 [62.4 kB]
+Get:43 http://deb.debian.org/debian trixie/main amd64 libjpeg62-turbo amd64 1:2.1.5-4 [168 kB]
+Get:44 http://deb.debian.org/debian trixie/main amd64 libndctl6 amd64 81-1 [62.3 kB]
+Get:45 http://deb.debian.org/debian trixie/main amd64 libnuma1 amd64 2.0.19-1 [22.2 kB]
+Get:46 http://deb.debian.org/debian trixie/main amd64 libpixman-1-0 amd64 0.44.0-3 [248 kB]
+Get:47 http://deb.debian.org/debian trixie/main amd64 libpmem1 amd64 1.13.1-1.1+b1 [91.7 kB]
+Get:48 http://deb.debian.org/debian trixie/main amd64 libpng16-16t64 amd64 1.6.48-1+deb13u6 [283 kB]
+Get:49 http://deb.debian.org/debian trixie/main amd64 librdmacm1t64 amd64 56.1-1 [70.4 kB]
+Get:50 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9 [19.8 kB]
+Get:51 http://deb.debian.org/debian trixie/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9 [57.5 kB]
+Get:52 http://deb.debian.org/debian trixie/main amd64 libslirp0 amd64 4.8.0-1+deb13u1 [66.5 kB]
+Get:53 http://deb.debian.org/debian trixie/main amd64 liburing2 amd64 2.9-1 [26.4 kB]
+Get:54 http://deb.debian.org/debian trixie/main amd64 libusb-1.0-0 amd64 2:1.0.28-1 [59.6 kB]
+Get:55 http://deb.debian.org/debian trixie/main amd64 libusbredirparser1t64 amd64 0.15.0-1 [19.6 kB]
+Get:56 http://deb.debian.org/debian trixie/main amd64 libvdeplug2t64 amd64 4.0.1-5.1+b1 [28.5 kB]
+Get:57 http://deb.debian.org/debian trixie/main amd64 ovmf all 2025.02-8+deb13u1 [5780 kB]
+Get:58 http://deb.debian.org/debian trixie/main amd64 qemu-system-common amd64 1:10.0.13+ds-0+deb13u1 [1001 kB]
+Get:59 http://deb.debian.org/debian trixie/main amd64 qemu-system-data all 1:10.0.13+ds-0+deb13u1 [2144 kB]
+Get:60 http://deb.debian.org/debian trixie/main amd64 seabios all 1.16.3-2 [163 kB]
+Get:61 http://deb.debian.org/debian trixie/main amd64 qemu-system-x86 amd64 1:10.0.13+ds-0+deb13u1 [10.3 MB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 61.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Fetched 36.3 MB in 0s (102 MB/s)
+Selecting previously unselected package libexpat1:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4950 files and directories currently installed.)
+Preparing to unpack .../libexpat1_2.9.0-1~deb13u1_amd64.deb ...
+Unpacking libexpat1:amd64 (2.9.0-1~deb13u1) ...
+Selecting previously unselected package libpython3.13-minimal:amd64.
+Preparing to unpack .../libpython3.13-minimal_3.13.5-2+deb13u5_amd64.deb ...
+Unpacking libpython3.13-minimal:amd64 (3.13.5-2+deb13u5) ...
+Selecting previously unselected package python3.13-minimal.
+Preparing to unpack .../python3.13-minimal_3.13.5-2+deb13u5_amd64.deb ...
+Unpacking python3.13-minimal (3.13.5-2+deb13u5) ...
+Setting up libpython3.13-minimal:amd64 (3.13.5-2+deb13u5) ...
+Setting up libexpat1:amd64 (2.9.0-1~deb13u1) ...
+Setting up python3.13-minimal (3.13.5-2+deb13u5) ...
+Selecting previously unselected package python3-minimal.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5284 files and directories currently installed.)
+Preparing to unpack .../0-python3-minimal_3.13.5-1_amd64.deb ...
+Unpacking python3-minimal (3.13.5-1) ...
+Selecting previously unselected package media-types.
+Preparing to unpack .../1-media-types_13.0.0_all.deb ...
+Unpacking media-types (13.0.0) ...
+Selecting previously unselected package netbase.
+Preparing to unpack .../2-netbase_6.5_all.deb ...
+Unpacking netbase (6.5) ...
+Selecting previously unselected package libffi8:amd64.
+Preparing to unpack .../3-libffi8_3.4.8-2_amd64.deb ...
+Unpacking libffi8:amd64 (3.4.8-2) ...
+Selecting previously unselected package libncursesw6:amd64.
+Preparing to unpack .../4-libncursesw6_6.5+20250216-2_amd64.deb ...
+Unpacking libncursesw6:amd64 (6.5+20250216-2) ...
+Selecting previously unselected package readline-common.
+Preparing to unpack .../5-readline-common_8.2-6_all.deb ...
+Unpacking readline-common (8.2-6) ...
+Selecting previously unselected package libreadline8t64:amd64.
+Preparing to unpack .../6-libreadline8t64_8.2-6_amd64.deb ...
+Adding 'diversion of /lib/x86_64-linux-gnu/libhistory.so.8 to /lib/x86_64-linux-gnu/libhistory.so.8.usr-is-merged by libreadline8t64'
+Adding 'diversion of /lib/x86_64-linux-gnu/libhistory.so.8.2 to /lib/x86_64-linux-gnu/libhistory.so.8.2.usr-is-merged by libreadline8t64'
+Adding 'diversion of /lib/x86_64-linux-gnu/libreadline.so.8 to /lib/x86_64-linux-gnu/libreadline.so.8.usr-is-merged by libreadline8t64'
+Adding 'diversion of /lib/x86_64-linux-gnu/libreadline.so.8.2 to /lib/x86_64-linux-gnu/libreadline.so.8.2.usr-is-merged by libreadline8t64'
+Unpacking libreadline8t64:amd64 (8.2-6) ...
+Selecting previously unselected package libpython3.13-stdlib:amd64.
+Preparing to unpack .../7-libpython3.13-stdlib_3.13.5-2+deb13u5_amd64.deb ...
+Unpacking libpython3.13-stdlib:amd64 (3.13.5-2+deb13u5) ...
+Selecting previously unselected package python3.13.
+Preparing to unpack .../8-python3.13_3.13.5-2+deb13u5_amd64.deb ...
+Unpacking python3.13 (3.13.5-2+deb13u5) ...
+Selecting previously unselected package libpython3-stdlib:amd64.
+Preparing to unpack .../9-libpython3-stdlib_3.13.5-1_amd64.deb ...
+Unpacking libpython3-stdlib:amd64 (3.13.5-1) ...
+Setting up python3-minimal (3.13.5-1) ...
+Selecting previously unselected package python3.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5792 files and directories currently installed.)
+Preparing to unpack .../python3_3.13.5-1_amd64.deb ...
+Unpacking python3 (3.13.5-1) ...
+Selecting previously unselected package adduser.
+Preparing to unpack .../archives/adduser_3.152_all.deb ...
+Unpacking adduser (3.152) ...
+Setting up adduser (3.152) ...
+Selecting previously unselected package ipxe-qemu.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5898 files and directories currently installed.)
+Preparing to unpack .../00-ipxe-qemu_1.21.1+git20250501.dad20602+dfsg-1_all.deb ...
+Unpacking ipxe-qemu (1.21.1+git20250501.dad20602+dfsg-1) ...
+Selecting previously unselected package libaio1t64:amd64.
+Preparing to unpack .../01-libaio1t64_0.3.113-8+b1_amd64.deb ...
+Unpacking libaio1t64:amd64 (0.3.113-8+b1) ...
+Selecting previously unselected package libasound2-data.
+Preparing to unpack .../02-libasound2-data_1.2.14-1+deb13u1_all.deb ...
+Unpacking libasound2-data (1.2.14-1+deb13u1) ...
+Selecting previously unselected package libasound2t64:amd64.
+Preparing to unpack .../03-libasound2t64_1.2.14-1+deb13u1_amd64.deb ...
+Unpacking libasound2t64:amd64 (1.2.14-1+deb13u1) ...
+Selecting previously unselected package libatomic1:amd64.
+Preparing to unpack .../04-libatomic1_14.2.0-19_amd64.deb ...
+Unpacking libatomic1:amd64 (14.2.0-19) ...
+Selecting previously unselected package libelf1t64:amd64.
+Preparing to unpack .../05-libelf1t64_0.192-4_amd64.deb ...
+Unpacking libelf1t64:amd64 (0.192-4) ...
+Selecting previously unselected package libbpf1:amd64.
+Preparing to unpack .../06-libbpf1_1%3a1.5.0-3_amd64.deb ...
+Unpacking libbpf1:amd64 (1:1.5.0-3) ...
+Selecting previously unselected package libbrlapi0.8:amd64.
+Preparing to unpack .../07-libbrlapi0.8_6.7-3.1+deb13u5_amd64.deb ...
+Unpacking libbrlapi0.8:amd64 (6.7-3.1+deb13u5) ...
+Selecting previously unselected package libglib2.0-0t64:amd64.
+Preparing to unpack .../08-libglib2.0-0t64_2.84.4-3~deb13u5_amd64.deb ...
+Unpacking libglib2.0-0t64:amd64 (2.84.4-3~deb13u5) ...
+Selecting previously unselected package libnspr4:amd64.
+Preparing to unpack .../09-libnspr4_2%3a4.36-1_amd64.deb ...
+Unpacking libnspr4:amd64 (2:4.36-1) ...
+Selecting previously unselected package libnss3:amd64.
+Preparing to unpack .../10-libnss3_2%3a3.110-1+deb13u5_amd64.deb ...
+Unpacking libnss3:amd64 (2:3.110-1+deb13u5) ...
+Selecting previously unselected package libpcsclite1:amd64.
+Preparing to unpack .../11-libpcsclite1_2.3.3-1_amd64.deb ...
+Unpacking libpcsclite1:amd64 (2.3.3-1) ...
+Selecting previously unselected package libcacard0:amd64.
+Preparing to unpack .../12-libcacard0_1%3a2.8.0-3+b2_amd64.deb ...
+Unpacking libcacard0:amd64 (1:2.8.0-3+b2) ...
+Selecting previously unselected package libcapstone5:amd64.
+Preparing to unpack .../13-libcapstone5_5.0.7-1~deb13u1_amd64.deb ...
+Unpacking libcapstone5:amd64 (5.0.7-1~deb13u1) ...
+Selecting previously unselected package libkmod2:amd64.
+Preparing to unpack .../14-libkmod2_34.2-2_amd64.deb ...
+Unpacking libkmod2:amd64 (34.2-2) ...
+Selecting previously unselected package libdaxctl1:amd64.
+Preparing to unpack .../15-libdaxctl1_81-1_amd64.deb ...
+Unpacking libdaxctl1:amd64 (81-1) ...
+Selecting previously unselected package libexecs1:amd64.
+Preparing to unpack .../16-libexecs1_1.4-2+b2_amd64.deb ...
+Unpacking libexecs1:amd64 (1.4-2+b2) ...
+Selecting previously unselected package libfdt1:amd64.
+Preparing to unpack .../17-libfdt1_1.7.2-2+b1_amd64.deb ...
+Unpacking libfdt1:amd64 (1.7.2-2+b1) ...
+Selecting previously unselected package libfuse3-4:amd64.
+Preparing to unpack .../18-libfuse3-4_3.17.2-3_amd64.deb ...
+Unpacking libfuse3-4:amd64 (3.17.2-3) ...
+Selecting previously unselected package libunistring5:amd64.
+Preparing to unpack .../19-libunistring5_1.3-2_amd64.deb ...
+Unpacking libunistring5:amd64 (1.3-2) ...
+Selecting previously unselected package libidn2-0:amd64.
+Preparing to unpack .../20-libidn2-0_2.3.8-2_amd64.deb ...
+Unpacking libidn2-0:amd64 (2.3.8-2) ...
+Selecting previously unselected package libp11-kit0:amd64.
+Preparing to unpack .../21-libp11-kit0_0.25.5-3_amd64.deb ...
+Unpacking libp11-kit0:amd64 (0.25.5-3) ...
+Selecting previously unselected package libtasn1-6:amd64.
+Preparing to unpack .../22-libtasn1-6_4.20.0-2+deb13u1_amd64.deb ...
+Unpacking libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+Selecting previously unselected package libgnutls30t64:amd64.
+Preparing to unpack .../23-libgnutls30t64_3.8.9-3+deb13u4_amd64.deb ...
+Unpacking libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+Selecting previously unselected package libnl-3-200:amd64.
+Preparing to unpack .../24-libnl-3-200_3.7.0-2_amd64.deb ...
+Unpacking libnl-3-200:amd64 (3.7.0-2) ...
+Selecting previously unselected package libnl-route-3-200:amd64.
+Preparing to unpack .../25-libnl-route-3-200_3.7.0-2_amd64.deb ...
+Unpacking libnl-route-3-200:amd64 (3.7.0-2) ...
+Selecting previously unselected package libibverbs1:amd64.
+Preparing to unpack .../26-libibverbs1_56.1-1_amd64.deb ...
+Unpacking libibverbs1:amd64 (56.1-1) ...
+Selecting previously unselected package libjpeg62-turbo:amd64.
+Preparing to unpack .../27-libjpeg62-turbo_1%3a2.1.5-4_amd64.deb ...
+Unpacking libjpeg62-turbo:amd64 (1:2.1.5-4) ...
+Selecting previously unselected package libndctl6:amd64.
+Preparing to unpack .../28-libndctl6_81-1_amd64.deb ...
+Unpacking libndctl6:amd64 (81-1) ...
+Selecting previously unselected package libnuma1:amd64.
+Preparing to unpack .../29-libnuma1_2.0.19-1_amd64.deb ...
+Unpacking libnuma1:amd64 (2.0.19-1) ...
+Selecting previously unselected package libpixman-1-0:amd64.
+Preparing to unpack .../30-libpixman-1-0_0.44.0-3_amd64.deb ...
+Unpacking libpixman-1-0:amd64 (0.44.0-3) ...
+Selecting previously unselected package libpmem1:amd64.
+Preparing to unpack .../31-libpmem1_1.13.1-1.1+b1_amd64.deb ...
+Unpacking libpmem1:amd64 (1.13.1-1.1+b1) ...
+Selecting previously unselected package libpng16-16t64:amd64.
+Preparing to unpack .../32-libpng16-16t64_1.6.48-1+deb13u6_amd64.deb ...
+Unpacking libpng16-16t64:amd64 (1.6.48-1+deb13u6) ...
+Selecting previously unselected package librdmacm1t64:amd64.
+Preparing to unpack .../33-librdmacm1t64_56.1-1_amd64.deb ...
+Unpacking librdmacm1t64:amd64 (56.1-1) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../34-libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../35-libsasl2-2_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libslirp0:amd64.
+Preparing to unpack .../36-libslirp0_4.8.0-1+deb13u1_amd64.deb ...
+Unpacking libslirp0:amd64 (4.8.0-1+deb13u1) ...
+Selecting previously unselected package liburing2:amd64.
+Preparing to unpack .../37-liburing2_2.9-1_amd64.deb ...
+Unpacking liburing2:amd64 (2.9-1) ...
+Selecting previously unselected package libusb-1.0-0:amd64.
+Preparing to unpack .../38-libusb-1.0-0_2%3a1.0.28-1_amd64.deb ...
+Unpacking libusb-1.0-0:amd64 (2:1.0.28-1) ...
+Selecting previously unselected package libusbredirparser1t64:amd64.
+Preparing to unpack .../39-libusbredirparser1t64_0.15.0-1_amd64.deb ...
+Unpacking libusbredirparser1t64:amd64 (0.15.0-1) ...
+Selecting previously unselected package libvdeplug2t64:amd64.
+Preparing to unpack .../40-libvdeplug2t64_4.0.1-5.1+b1_amd64.deb ...
+Unpacking libvdeplug2t64:amd64 (4.0.1-5.1+b1) ...
+Selecting previously unselected package ovmf.
+Preparing to unpack .../41-ovmf_2025.02-8+deb13u1_all.deb ...
+Unpacking ovmf (2025.02-8+deb13u1) ...
+Selecting previously unselected package qemu-system-common.
+Preparing to unpack .../42-qemu-system-common_1%3a10.0.13+ds-0+deb13u1_amd64.deb ...
+Unpacking qemu-system-common (1:10.0.13+ds-0+deb13u1) ...
+Selecting previously unselected package qemu-system-data.
+Preparing to unpack .../43-qemu-system-data_1%3a10.0.13+ds-0+deb13u1_all.deb ...
+Unpacking qemu-system-data (1:10.0.13+ds-0+deb13u1) ...
+Selecting previously unselected package seabios.
+Preparing to unpack .../44-seabios_1.16.3-2_all.deb ...
+Unpacking seabios (1.16.3-2) ...
+Selecting previously unselected package qemu-system-x86.
+Preparing to unpack .../45-qemu-system-x86_1%3a10.0.13+ds-0+deb13u1_amd64.deb ...
+Unpacking qemu-system-x86 (1:10.0.13+ds-0+deb13u1) ...
+Setting up media-types (13.0.0) ...
+Setting up libpixman-1-0:amd64 (0.44.0-3) ...
+Setting up libfdt1:amd64 (1.7.2-2+b1) ...
+Setting up libexecs1:amd64 (1.4-2+b2) ...
+Setting up libelf1t64:amd64 (0.192-4) ...
+Setting up ovmf (2025.02-8+deb13u1) ...
+Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+Setting up libasound2-data (1.2.14-1+deb13u1) ...
+Setting up libasound2t64:amd64 (1.2.14-1+deb13u1) ...
+Setting up libjpeg62-turbo:amd64 (1:2.1.5-4) ...
+Setting up libnspr4:amd64 (2:4.36-1) ...
+Setting up libunistring5:amd64 (1.3-2) ...
+Setting up libpng16-16t64:amd64 (1.6.48-1+deb13u6) ...
+Setting up libatomic1:amd64 (14.2.0-19) ...
+Setting up libpcsclite1:amd64 (2.3.3-1) ...
+Setting up libcapstone5:amd64 (5.0.7-1~deb13u1) ...
+Setting up libncursesw6:amd64 (6.5+20250216-2) ...
+Setting up qemu-system-data (1:10.0.13+ds-0+deb13u1) ...
+Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+Setting up seabios (1.16.3-2) ...
+Setting up libffi8:amd64 (3.4.8-2) ...
+Setting up libnuma1:amd64 (2.0.19-1) ...
+Setting up libaio1t64:amd64 (0.3.113-8+b1) ...
+Setting up libusbredirparser1t64:amd64 (0.15.0-1) ...
+Setting up ipxe-qemu (1.21.1+git20250501.dad20602+dfsg-1) ...
+Setting up libnl-3-200:amd64 (3.7.0-2) ...
+Setting up libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+Setting up netbase (6.5) ...
+Setting up libvdeplug2t64:amd64 (4.0.1-5.1+b1) ...
+Setting up libbrlapi0.8:amd64 (6.7-3.1+deb13u5) ...
+Setting up libusb-1.0-0:amd64 (2:1.0.28-1) ...
+Setting up libfuse3-4:amd64 (3.17.2-3) ...
+Setting up liburing2:amd64 (2.9-1) ...
+Setting up readline-common (8.2-6) ...
+Setting up libbpf1:amd64 (1:1.5.0-3) ...
+Setting up libkmod2:amd64 (34.2-2) ...
+Setting up libidn2-0:amd64 (2.3.8-2) ...
+Setting up libnss3:amd64 (2:3.110-1+deb13u5) ...
+Setting up libnl-route-3-200:amd64 (3.7.0-2) ...
+Setting up libglib2.0-0t64:amd64 (2.84.4-3~deb13u5) ...
+No schema files found: doing nothing.
+Setting up libp11-kit0:amd64 (0.25.5-3) ...
+Setting up libdaxctl1:amd64 (81-1) ...
+Setting up libreadline8t64:amd64 (8.2-6) ...
+Setting up libslirp0:amd64 (4.8.0-1+deb13u1) ...
+Setting up libndctl6:amd64 (81-1) ...
+Setting up libpmem1:amd64 (1.13.1-1.1+b1) ...
+Setting up libpython3.13-stdlib:amd64 (3.13.5-2+deb13u5) ...
+Setting up libpython3-stdlib:amd64 (3.13.5-1) ...
+Setting up libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+Setting up libibverbs1:amd64 (56.1-1) ...
+Setting up python3.13 (3.13.5-2+deb13u5) ...
+Setting up python3 (3.13.5-1) ...
+running python rtupdate hooks for python3.13...
+running python post-rtupdate hooks for python3.13...
+Setting up libcacard0:amd64 (1:2.8.0-3+b2) ...
+Setting up librdmacm1t64:amd64 (56.1-1) ...
+Setting up qemu-system-common (1:10.0.13+ds-0+deb13u1) ...
+Setting up qemu-system-x86 (1:10.0.13+ds-0+deb13u1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+===== bios: passed
+SANDCORE-TEST-BEGIN 7.3.8+deb13-amd64 BIOS
+PASS Sway session is up
+PASS the setup assistant opens by itself
+Removed. horizon-launcher is Sandcore's own build again.
+== real launcher
+{
+  "accounts": [],
+  "sign_in_configured": false,
+  "owner": false
+}
+PASS launcher runs
+== Horizon's own launcher
+own build: error: This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID), so it can't start the game.
+PASS wrong checksum refused
+Downloading Horizon's launcher 0.2.163 from
+https://github.com/horizon-rust/horizon/releases/download/launcher@0.2.163/horizon-launcher-linux-x86_64.tar.gz
+Checksum correct, installed. Next: horizon-launcher account sign-in
+PASS installed
+{
+  "accounts": [],
+  "sign_in_configured": true,
+  "owner": false
+}
+PASS it runs
+Horizon's: Horizon: could not reach Microsoft: Dns; io=Uncategorized
+error: Could not reach Microsoft: the server's address could not be found (DNS). Check your internet connection.
+PASS it has Microsoft sign-in
+Removed. horizon-launcher is Sandcore's own build again.
+PASS removed
+== setup assistant
+INFO kernel and drivers: firmware-amd-graphics 20261124-1~bpo13+1  linux-image-amd64 7.3.8-1~bpo13+1  mesa-vulkan-drivers 26.1.6-1~bpo13+1  
+PASS keyboard layout
+This prepares Minecraft in five steps. You need a Microsoft account that owns Minecraft: Java
+Edition, and a phone or another computer for signing in.
+You are trying Sandcore from the USB stick: everything here is forgotten when you switch off.
+
+[1m1/5  Internet[0m
+Connected.
+
+[1m2/5  Launcher[0m
+Ready.
+
+[1m3/5  Microsoft account[0m
+Open the address below on your phone, enter the code, and sign in there.
+
+Playing as Alex.
+
+[1m4/5  Horizon[0m
+
+[1m5/5  Minecraft's files[0m
+Created main: /home/user/.config/sandcore/instances/main.toml
+
+[1mDone[0m
+Windows key + 2       shows the games          Windows key + 1   comes back here
+Windows key + Enter   opens a terminal         Windows key + L   opens the launcher
+sandcore start main   starts Minecraft         sandcore stop main   saves and closes it
+
+PASS steps = account sign-in,account sign-in,install latest,prepare --download
+PASS it finishes
+PASS first instance
+PASS steps repeated by a second run = 4
+== instances
+Created alpha: /home/user/.config/sandcore/instances/alpha.toml
+Created beta: /home/user/.config/sandcore/instances/beta.toml
+Created lobby: /home/user/.config/sandcore/instances/lobby.toml
+Created hog: /home/user/.config/sandcore/instances/hog.toml
+Created huge: /home/user/.config/sandcore/instances/huge.toml
+Started alpha
+PASS start alpha
+Started beta
+PASS start beta
+Started lobby
+PASS start lobby
+cgroup of alpha: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-alpha.service
+PASS alpha memory.max = 536870912
+PASS alpha memory.swap.max = 0
+PASS alpha cpu.weight = 50
+PASS alpha cpuset.cpus = 0
+PASS alpha has all 3 processes in its cgroup
+cgroup of beta: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-beta.service
+PASS beta memory.max = 402653184
+PASS beta memory.swap.max = 0
+PASS beta cpu.weight = 300
+PASS beta cpuset.cpus = 0-1
+PASS beta has all 3 processes in its cgroup
+cgroup of lobby: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-lobby.service
+PASS lobby memory.max = 268435456
+PASS lobby memory.swap.max = 0
+PASS lobby cpu.weight = 100
+PASS lobby cpuset.cpus = 
+PASS lobby has all 3 processes in its cgroup
+NAME                 STATE          MEM MB   MAX MB WEIGHT CPUS         PROCS  LIMITS
+alpha                active              0      512     50 0                3  enforced
+beta                 active              0      384    300 0-1              3  enforced
+hog                  inactive            -        -      - all              -  -
+huge                 inactive            -        -      - all              -  -
+lobby                active              1      256    100 all              3  enforced
+PASS enforced instances = 3
+Hint: You are currently not seeing messages from the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+PASS alpha plays as Alex
+Hint: You are currently not seeing messages from the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+PASS beta plays as Steve
+PASS background profile written
+PASS server port written
+== budgets
+PASS refused: warning: alpha already plays as Alex; a server keeps only one of them
+error: huge was not started: memory budget exceeded: it needs 1001535 MiB, running instances may use 1184 of 3403 MiB (3915 MiB RAM less 512 MiB reserved; this GPU shares system memory)
+== a limit that is reached
+warning: alpha already plays as Alex; a server keeps only one of them
+Started hog
+PASS start hog
+PASS hog ends as = oom-kill
+PASS alpha after the kill = active
+== restart and stop
+Started beta
+PASS restart beta
+Stopped 3
+PASS stop-all
+PASS left-over processes = 0
+== app store
+INFO gnome-software idle memory: 150 MiB
+PASS Flathub is set up
+INFO memory in use when idle: 678 MiB
+INFO failed units: 
+SANDCORE-TEST-END failures=0
+
+===== uefi: passed
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+SANDCORE-TEST-BEGIN 7.3.8+deb13-amd64 UEFI
+PASS Sway session is up
+PASS the setup assistant opens by itself
+Removed. horizon-launcher is Sandcore's own build again.
+== real launcher
+{
+  "accounts": [],
+  "sign_in_configured": false,
+  "owner": false
+}
+PASS launcher runs
+== Horizon's own launcher
+own build: error: This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID), so it can't start the game.
+PASS wrong checksum refused
+Downloading Horizon's launcher 0.2.163 from
+https://github.com/horizon-rust/horizon/releases/download/launcher@0.2.163/horizon-launcher-linux-x86_64.tar.gz
+Checksum correct, installed. Next: horizon-launcher account sign-in
+PASS installed
+{
+  "accounts": [],
+  "sign_in_configured": true,
+  "owner": false
+}
+PASS it runs
+Horizon's: Horizon: could not reach Microsoft: Dns; io=Uncategorized
+error: Could not reach Microsoft: the server's address could not be found (DNS). Check your internet connection.
+PASS it has Microsoft sign-in
+Removed. horizon-launcher is Sandcore's own build again.
+PASS removed
+== setup assistant
+INFO kernel and drivers: firmware-amd-graphics 20261124-1~bpo13+1  linux-image-amd64 7.3.8-1~bpo13+1  mesa-vulkan-drivers 26.1.6-1~bpo13+1  
+PASS keyboard layout
+This prepares Minecraft in five steps. You need a Microsoft account that owns Minecraft: Java
+Edition, and a phone or another computer for signing in.
+You are trying Sandcore from the USB stick: everything here is forgotten when you switch off.
+
+[1m1/5  Internet[0m
+Connected.
+
+[1m2/5  Launcher[0m
+Ready.
+
+[1m3/5  Microsoft account[0m
+Open the address below on your phone, enter the code, and sign in there.
+
+Playing as Alex.
+
+[1m4/5  Horizon[0m
+
+[1m5/5  Minecraft's files[0m
+Created main: /home/user/.config/sandcore/instances/main.toml
+
+[1mDone[0m
+Windows key + 2       shows the games          Windows key + 1   comes back here
+Windows key + Enter   opens a terminal         Windows key + L   opens the launcher
+sandcore start main   starts Minecraft         sandcore stop main   saves and closes it
+
+PASS steps = account sign-in,account sign-in,install latest,prepare --download
+PASS it finishes
+PASS first instance
+PASS steps repeated by a second run = 4
+== instances
+Created alpha: /home/user/.config/sandcore/instances/alpha.toml
+Created beta: /home/user/.config/sandcore/instances/beta.toml
+Created lobby: /home/user/.config/sandcore/instances/lobby.toml
+Created hog: /home/user/.config/sandcore/instances/hog.toml
+Created huge: /home/user/.config/sandcore/instances/huge.toml
+Started alpha
+PASS start alpha
+Started beta
+PASS start beta
+Started lobby
+PASS start lobby
+cgroup of alpha: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-alpha.service
+PASS alpha memory.max = 536870912
+PASS alpha memory.swap.max = 0
+PASS alpha cpu.weight = 50
+PASS alpha cpuset.cpus = 0
+PASS alpha has all 3 processes in its cgroup
+cgroup of beta: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-beta.service
+PASS beta memory.max = 402653184
+PASS beta memory.swap.max = 0
+PASS beta cpu.weight = 300
+PASS beta cpuset.cpus = 0-1
+PASS beta has all 3 processes in its cgroup
+cgroup of lobby: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-lobby.service
+PASS lobby memory.max = 268435456
+PASS lobby memory.swap.max = 0
+PASS lobby cpu.weight = 100
+PASS lobby cpuset.cpus = 
+PASS lobby has all 3 processes in its cgroup
+NAME                 STATE          MEM MB   MAX MB WEIGHT CPUS         PROCS  LIMITS
+alpha                active              0      512     50 0                3  enforced
+beta                 active              1      384    300 0-1              3  enforced
+hog                  inactive            -        -      - all              -  -
+huge                 inactive            -        -      - all              -  -
+lobby                active              1      256    100 all              3  enforced
+PASS enforced instances = 3
+Hint: You are currently not seeing messages from the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+PASS alpha plays as Alex
+Hint: You are currently not seeing messages from the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+PASS beta plays as Steve
+PASS background profile written
+PASS server port written
+== budgets
+PASS refused: warning: alpha already plays as Alex; a server keeps only one of them
+error: huge was not started: memory budget exceeded: it needs 1001535 MiB, running instances may use 1184 of 3397 MiB (3909 MiB RAM less 512 MiB reserved; this GPU shares system memory)
+== a limit that is reached
+warning: alpha already plays as Alex; a server keeps only one of them
+Started hog
+PASS start hog
+PASS hog ends as = oom-kill
+PASS alpha after the kill = active
+== restart and stop
+Started beta
+PASS restart beta
+Stopped 3
+PASS stop-all
+PASS left-over processes = 0
+== app store
+INFO gnome-software idle memory: 141 MiB
+PASS Flathub is set up
+INFO memory in use when idle: 690 MiB
+INFO failed units: 
+SANDCORE-TEST-END failures=0
+
+===== secureboot: passed
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+SANDCORE-TEST-BEGIN 7.3.8+deb13-amd64 UEFI
+INFO SecureBoot=1
+PASS Sway session is up
+PASS the setup assistant opens by itself
+Removed. horizon-launcher is Sandcore's own build again.
+== real launcher
+{
+  "accounts": [],
+  "sign_in_configured": false,
+  "owner": false
+}
+PASS launcher runs
+== Horizon's own launcher
+own build: error: This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID), so it can't start the game.
+PASS wrong checksum refused
+Downloading Horizon's launcher 0.2.163 from
+https://github.com/horizon-rust/horizon/releases/download/launcher@0.2.163/horizon-launcher-linux-x86_64.tar.gz
+Checksum correct, installed. Next: horizon-launcher account sign-in
+PASS installed
+{
+  "accounts": [],
+  "sign_in_configured": true,
+  "owner": false
+}
+PASS it runs
+Horizon's: Horizon: could not reach Microsoft: Dns; io=Uncategorized
+error: Could not reach Microsoft: the server's address could not be found (DNS). Check your internet connection.
+PASS it has Microsoft sign-in
+Removed. horizon-launcher is Sandcore's own build again.
+PASS removed
+== setup assistant
+INFO kernel and drivers: firmware-amd-graphics 20261124-1~bpo13+1  linux-image-amd64 7.3.8-1~bpo13+1  mesa-vulkan-drivers 26.1.6-1~bpo13+1  
+PASS keyboard layout
+This prepares Minecraft in five steps. You need a Microsoft account that owns Minecraft: Java
+Edition, and a phone or another computer for signing in.
+You are trying Sandcore from the USB stick: everything here is forgotten when you switch off.
+
+[1m1/5  Internet[0m
+Connected.
+
+[1m2/5  Launcher[0m
+Ready.
+
+[1m3/5  Microsoft account[0m
+Open the address below on your phone, enter the code, and sign in there.
+
+Playing as Alex.
+
+[1m4/5  Horizon[0m
+
+[1m5/5  Minecraft's files[0m
+Created main: /home/user/.config/sandcore/instances/main.toml
+
+[1mDone[0m
+Windows key + 2       shows the games          Windows key + 1   comes back here
+Windows key + Enter   opens a terminal         Windows key + L   opens the launcher
+sandcore start main   starts Minecraft         sandcore stop main   saves and closes it
+
+PASS steps = account sign-in,account sign-in,install latest,prepare --download
+PASS it finishes
+PASS first instance
+PASS steps repeated by a second run = 4
+== instances
+Created alpha: /home/user/.config/sandcore/instances/alpha.toml
+Created beta: /home/user/.config/sandcore/instances/beta.toml
+Created lobby: /home/user/.config/sandcore/instances/lobby.toml
+Created hog: /home/user/.config/sandcore/instances/hog.toml
+Created huge: /home/user/.config/sandcore/instances/huge.toml
+Started alpha
+PASS start alpha
+Started beta
+PASS start beta
+Started lobby
+PASS start lobby
+cgroup of alpha: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-alpha.service
+PASS alpha memory.max = 536870912
+PASS alpha memory.swap.max = 0
+PASS alpha cpu.weight = 50
+PASS alpha cpuset.cpus = 0
+PASS alpha has all 3 processes in its cgroup
+cgroup of beta: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-beta.service
+PASS beta memory.max = 402653184
+PASS beta memory.swap.max = 0
+PASS beta cpu.weight = 300
+PASS beta cpuset.cpus = 0-1
+PASS beta has all 3 processes in its cgroup
+cgroup of lobby: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sandcore.slice/sandcore-lobby.service
+PASS lobby memory.max = 268435456
+PASS lobby memory.swap.max = 0
+PASS lobby cpu.weight = 100
+PASS lobby cpuset.cpus = 
+PASS lobby has all 3 processes in its cgroup
+NAME                 STATE          MEM MB   MAX MB WEIGHT CPUS         PROCS  LIMITS
+alpha                active              0      512     50 0                3  enforced
+beta                 active              0      384    300 0-1              3  enforced
+hog                  inactive            -        -      - all              -  -
+huge                 inactive            -        -      - all              -  -
+lobby                active              0      256    100 all              3  enforced
+PASS enforced instances = 3
+Hint: You are currently not seeing messages from the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+PASS alpha plays as Alex
+Hint: You are currently not seeing messages from the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+PASS beta plays as Steve
+PASS background profile written
+PASS server port written
+== budgets
+PASS refused: warning: alpha already plays as Alex; a server keeps only one of them
+error: huge was not started: memory budget exceeded: it needs 1001535 MiB, running instances may use 1184 of 3365 MiB (3877 MiB RAM less 512 MiB reserved; this GPU shares system memory)
+== a limit that is reached
+warning: alpha already plays as Alex; a server keeps only one of them
+Started hog
+PASS start hog
+PASS hog ends as = oom-kill
+PASS alpha after the kill = active
+== restart and stop
+Started beta
+PASS restart beta
+Stopped 3
+PASS stop-all
+PASS left-over processes = 0
+== app store
+INFO gnome-software idle memory: 143 MiB
+PASS Flathub is set up
+INFO memory in use when idle: 683 MiB
+INFO failed units: 
+SANDCORE-TEST-END failures=0
+
