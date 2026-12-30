@@ -10,6 +10,8 @@ CPU limits.
 
 **Installing it on a PC with Windows:** [INSTALL.md](INSTALL.md).
 
+**Using a normal Debian 13 instead, set up by Claude (German):** [DEBIAN.md](DEBIAN.md).
+
 ## Build
 
 On Debian 13 (amd64) with 40 GB free, in a folder whose path has no spaces:
